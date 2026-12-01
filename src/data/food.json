@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "id": "regal-view",
+    "name": "The Regal View Restaurant & Lounge",
+    "location": "Disneyland Paris",
+    "type": "restaurant",
+    "review": "Beautiful interior and an elegant atmosphere. The food was delicious, and the signature cocktails are unique and beautifully presented. Megan had roasted potatoes with Brie de Meaux cheese espuma and crispy onions, warm brioche toast with avocado, egg and fresh herbs, and signature cocktails including the Éclat Royal (Princely Eden), where the popping candy was a fun surprise. Very friendly Cast Members, and a perfect place for a break from the parks. In her words, definitely an experience worth repeating. She scores it 9 out of 10, which this ledger records as 4.5 out of 5.",
+    "scores": {
+      "Megan": 4.5
+    },
+    "destination": "disneyland-paris",
+    "url": "https://www.instagram.com/frontieradventurers/p/DgNncGfkSqD/",
+    "source": "Instagram, 26 November 2026"
+  }
+]

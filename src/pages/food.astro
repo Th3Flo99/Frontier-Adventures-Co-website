@@ -115,8 +115,12 @@ const strike = 'M2.4 18.6 36.6 5.6';
           <article id={item.id} class="food-card fare reveal" data-type={item.type} data-avg={item.avg}>
             <p class="fare-meta">
               <span>{item.kind}</span>
-              <span class="fare-meta-sep" aria-hidden="true"></span>
-              <span><span class="sr-only">Trip: </span>{item.trip}</span>
+              {item.trip && (
+                <>
+                  <span class="fare-meta-sep" aria-hidden="true"></span>
+                  <span><span class="sr-only">Trip: </span>{item.trip}</span>
+                </>
+              )}
             </p>
 
             <h2 class="display fare-name">{item.name}</h2>
@@ -142,7 +146,16 @@ const strike = 'M2.4 18.6 36.6 5.6';
               </div>
             )}
 
-            <p class="fare-review">{item.review}</p>
+            <div class="fare-review">
+              <p>{item.review}</p>
+              {item.url && (
+                <p class="fare-source">
+                  <a href={item.url} class="link" target="_blank" rel="noopener">
+                    {item.source ?? 'Source'}<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </p>
+              )}
+            </div>
 
             <ul class="tally" aria-label={`Scores for ${item.name}`}>
               {item.scores.map(([person, score]) => (
@@ -405,6 +418,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
     color: rgb(232 211 165 / 0.9);
     text-wrap: pretty;
   }
+  .fare-source { margin-top: 1.15rem; }
 
   /* Average. Small screens: a leader line from the label to the numeral, as on a menu */
   .fare-avg {
