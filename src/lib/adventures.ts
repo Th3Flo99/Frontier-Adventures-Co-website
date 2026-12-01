@@ -143,11 +143,15 @@ export interface FoodItem {
   type: 'snack' | 'restaurant' | string;
   trip?: string;
   review: string;
-  /** Score from 1 to 5 per crew member who tasted it, e.g. { "Megan": 5 } */
+  /** Score from 1 to 5 per crew member who tasted it, e.g. { "Megan": 5 }. Halves are allowed. */
   scores: Record<string, number>;
   /** A photo of our own in public/ (remote images are never shown) */
   image?: string;
   destination?: string | null;
+  /** Link to the original post. Shown on the food page only. */
+  url?: string;
+  /** Short label for that link, e.g. "Instagram, 26 November 2026" */
+  source?: string;
 }
 /** The food ledger as typed data. It can be empty: every page has an honest empty state. */
 export const foodItems = foodData as FoodItem[];
