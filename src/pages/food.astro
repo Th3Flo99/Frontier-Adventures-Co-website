@@ -1,21 +1,45 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import LocalPhoto from '../components/LocalPhoto.astro';
-import { foodItems as food, foodScorers } from '../lib/adventures';
+import PhotoCarousel from '../components/PhotoCarousel.astro';
+import { foodItems as food, foodScorers, type FoodItem } from '../lib/adventures';
 import { href } from '../lib/paths';
+import imageSizes from '../data/image-sizes.json';
 
 const typeLabel: Record<string, string> = { snack: 'Snack', restaurant: 'Restaurant' };
+const sizes = imageSizes as Record<string, { width: number; height: number }>;
+
+interface Shot { src: string; alt: string }
+
+// Hero first, then the other local plates. `image` wins as the hero when it is set;
+// otherwise the first photo does. Remote URLs are never shown.
+const shotsFor = (item: FoodItem): Shot[] => {
+  const listed = (item.photos ?? []).filter((photo) => photo.src && !photo.src.startsWith('http'));
+  const heroSrc = item.image && !item.image.startsWith('http') ? item.image : listed[0]?.src;
+  if (!heroSrc) return [];
+  const heroAlt = listed.find((photo) => photo.src === heroSrc)?.alt ?? `${item.name}, ${item.location}`;
+  return [{ src: heroSrc, alt: heroAlt }, ...listed.filter((photo) => photo.src !== heroSrc)];
+};
+
+const allPortrait = (shots: Shot[]) =>
+  shots.length > 0 && shots.every((shot) => {
+    const meta = sizes[shot.src];
+    return !!meta && meta.height >= meta.width;
+  });
 
 const items = food.map((item) => {
   const scores = Object.entries(item.scores as Record<string, number>);
   const avg = scores.reduce((sum, [, score]) => sum + score, 0) / scores.length;
+  const shots = shotsFor(item);
+  const gallery = shots.slice(1);
   return {
     ...item,
     scores,
     avg: avg.toFixed(1),
     kind: typeLabel[item.type] ?? item.type,
-    // Only our own photographs are shown. Remote placeholder images in the data are skipped.
-    photo: item.image && !item.image.startsWith('http') ? item.image : null,
+    hero: shots[0] ?? null,
+    gallery,
+    galleryPortrait: allPortrait(gallery),
   };
 });
 
@@ -135,14 +159,27 @@ const strike = 'M2.4 18.6 36.6 5.6';
 
             <p class="fell fare-place">{item.location}</p>
 
-            {item.photo && (
-              <div class="fare-photo frame">
-                <LocalPhoto
-                  src={item.photo}
-                  alt={`${item.name}, ${item.location}`}
-                  sizes="(min-width: 720px) 352px, 100vw"
-                  class="photo-grade"
-                />
+            {item.hero && (
+              <div class="fare-photos">
+                <div class="fare-photo frame">
+                  <LocalPhoto
+                    src={item.hero.src}
+                    alt={item.hero.alt}
+                    sizes="(min-width: 720px) 352px, 100vw"
+                    class="photo-grade"
+                  />
+                </div>
+                {item.gallery.length > 0 && (
+                  <div class="fare-gallery">
+                    <PhotoCarousel
+                      id={`food-photos-${item.id}`}
+                      label={`More photos from ${item.name}`}
+                      photos={item.gallery}
+                      portrait={item.galleryPortrait}
+                      sizes="(min-width: 720px) 352px, 100vw"
+                    />
+                  </div>
+                )}
               </div>
             )}
 
@@ -403,14 +440,15 @@ const strike = 'M2.4 18.6 36.6 5.6';
     line-height: 1.35;
     color: rgb(232 211 165 / 0.8);
   }
-  .fare-photo { margin-top: 1.5rem; max-width: 22rem; }
+  /* The plate: a hero at its own shape, then the other photographs as a gallery.
+     Width stays at the old single-photo measure so a portrait does not take the whole page. */
+  .fare-photos { margin-top: 1.5rem; max-width: 22rem; }
   .fare-photo :global(img) {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
   }
+  .fare-gallery { margin-top: 1.15rem; }
   .fare-review {
     margin-top: 1.1rem;
     max-width: 35rem;
@@ -503,7 +541,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
   .fare-meta { order: 1; }
   .fare-name { order: 2; }
   .fare-place { order: 3; }
-  .fare-photo { order: 4; }
+  .fare-photos { order: 4; }
   .fare-review { order: 5; }
   .fare-avg { order: 6; }
   .tally { order: 7; }
@@ -561,7 +599,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
     /* Hangs below the numeral without pushing the place line away from the dish name */
     .fare-avg-label { position: absolute; left: 0; top: calc(100% + 0.7rem); white-space: nowrap; }
     .fare-place { grid-area: place; }
-    .fare-photo { grid-area: photo; }
+    .fare-photos { grid-area: photo; }
     .fare-review { grid-area: review; margin-top: 1.5rem; padding-right: 2rem; }
 
     .tally {

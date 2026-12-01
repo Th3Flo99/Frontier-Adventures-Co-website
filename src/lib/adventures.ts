@@ -145,8 +145,13 @@ export interface FoodItem {
   review: string;
   /** Score from 1 to 5 per crew member who tasted it, e.g. { "Megan": 5 }. Halves are allowed. */
   scores: Record<string, number>;
-  /** A photo of our own in public/ (remote images are never shown) */
+  /** Hero photo, a path inside public/ (remote images are never shown) */
   image?: string;
+  /**
+   * Plates for this entry. The food page shows `image` (or the first photo) as the hero
+   * and the rest as a gallery. Each alt should describe what is actually in the frame.
+   */
+  photos?: { src: string; alt: string }[];
   destination?: string | null;
   /** Link to the original post. Shown on the food page only. */
   url?: string;

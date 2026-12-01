@@ -8,6 +8,41 @@
     "scores": {
       "Megan": 4.5
     },
+    "image": "photos/regal-view/entrance.jpg",
+    "photos": [
+      {
+        "src": "photos/regal-view/entrance.jpg",
+        "alt": "The entrance of The Regal View, the name set above the doors"
+      },
+      {
+        "src": "photos/regal-view/cucumber-cocktail.jpg",
+        "alt": "A pale cocktail garnished with a ribbon of cucumber"
+      },
+      {
+        "src": "photos/regal-view/cocktail.jpg",
+        "alt": "A golden cocktail with a straw and a colourful garnish"
+      },
+      {
+        "src": "photos/regal-view/plates.jpg",
+        "alt": "Plates of food on china marked The Regal View"
+      },
+      {
+        "src": "photos/regal-view/lounge-door.jpg",
+        "alt": "A doorway into The Regal View Lounge, with a chandelier and the room beyond"
+      },
+      {
+        "src": "photos/regal-view/lounge.jpg",
+        "alt": "A seating corner in the lounge, with blue chairs, a chandelier and a framed painting"
+      },
+      {
+        "src": "photos/regal-view/bar.jpg",
+        "alt": "The bar at The Regal View, with a chandelier, bottle shelves and a tiled mural"
+      },
+      {
+        "src": "photos/regal-view/dining-room.jpg",
+        "alt": "The dining room at The Regal View, with arched windows looking out over the park"
+      }
+    ],
     "destination": "disneyland-paris",
     "url": "https://www.instagram.com/frontieradventurers/p/DgNncGfkSqD/",
     "source": "Instagram, 26 November 2026"

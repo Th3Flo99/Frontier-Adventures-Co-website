@@ -988,5 +988,181 @@
         "width": 1500
       }
     ]
+  },
+  "photos/regal-view/entrance.jpg": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "optimized/photos/regal-view/entrance-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/regal-view/entrance-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/regal-view/entrance-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/regal-view/entrance-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/regal-view/cucumber-cocktail.jpg": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "optimized/photos/regal-view/cucumber-cocktail-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/regal-view/cucumber-cocktail-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/regal-view/cucumber-cocktail-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/regal-view/cucumber-cocktail-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/regal-view/cocktail.jpg": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "optimized/photos/regal-view/cocktail-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/regal-view/cocktail-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/regal-view/cocktail-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/regal-view/cocktail-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/regal-view/plates.jpg": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "optimized/photos/regal-view/plates-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/regal-view/plates-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/regal-view/plates-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/regal-view/plates-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/regal-view/lounge-door.jpg": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "optimized/photos/regal-view/lounge-door-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/regal-view/lounge-door-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/regal-view/lounge-door-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/regal-view/lounge-door-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/regal-view/lounge.jpg": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "optimized/photos/regal-view/lounge-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/regal-view/lounge-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/regal-view/lounge-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/regal-view/lounge-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/regal-view/bar.jpg": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "optimized/photos/regal-view/bar-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/regal-view/bar-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/regal-view/bar-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/regal-view/bar-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/regal-view/dining-room.jpg": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "optimized/photos/regal-view/dining-room-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/regal-view/dining-room-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/regal-view/dining-room-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/regal-view/dining-room-1500.webp",
+        "width": 1500
+      }
+    ]
   }
 }
