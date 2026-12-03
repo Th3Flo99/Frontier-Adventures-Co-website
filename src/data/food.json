@@ -1,5 +1,68 @@
 [
   {
+    "id": "palo-brunch",
+    "name": "Palo Brunch",
+    "location": "Disney Cruise Line",
+    "type": "restaurant",
+    "review": "Palo is the adults-only restaurant on Disney Cruise Line. A complimentary mimosa to start, then a bread basket. The blue cheese focaccia was the favourite. The seafood antipasti was not really our thing; we loved the meat and cheese. Pizzas were shared half and half, and all of them were fantastic. Eggs Benedict was good, not special compared with the buffet. The pancakes were delicious. The lasagna was the star of the show and the favourite dish. The panna cotta was beautifully presented. Service was incredibly friendly and attentive. If you are early, or the table is not ready, have a drink at The Rose and the staff will come and get you. Would we go back? Absolutely, if only for the lasagna. Food 4 out of 5, service 5 out of 5, overall 4.5 out of 5.",
+    "scores": {},
+    "rating": 4.5,
+    "image": "photos/palo-brunch/interior.jpg",
+    "photos": [
+      {
+        "src": "photos/palo-brunch/interior.jpg",
+        "alt": "Inside Palo, a set table in a curved booth beneath paintings of Venice"
+      },
+      {
+        "src": "photos/palo-brunch/mimosa.jpg",
+        "alt": "A mimosa in a flute by the window, with the sea outside"
+      },
+      {
+        "src": "photos/palo-brunch/bread.jpg",
+        "alt": "A bread basket"
+      },
+      {
+        "src": "photos/palo-brunch/antipasti.jpg",
+        "alt": "Antipasti platters"
+      },
+      {
+        "src": "photos/palo-brunch/pizza.jpg",
+        "alt": "A pizza shared half and half, one half with sausage and the other with grapes and cheese"
+      },
+      {
+        "src": "photos/palo-brunch/pizza-two.jpg",
+        "alt": "A pizza shared half and half, one half with sun-dried tomato and cheese and the other with tomato and basil"
+      },
+      {
+        "src": "photos/palo-brunch/eggs-benedict.jpg",
+        "alt": "Eggs Benedict"
+      },
+      {
+        "src": "photos/palo-brunch/pancakes.jpg",
+        "alt": "Pancakes"
+      },
+      {
+        "src": "photos/palo-brunch/lasagna.jpg",
+        "alt": "Lasagna"
+      },
+      {
+        "src": "photos/palo-brunch/panna-cotta.jpg",
+        "alt": "Panna cotta with a chocolate butterfly"
+      },
+      {
+        "src": "photos/palo-brunch/the-rose.jpg",
+        "alt": "A golden rose under a glass dome at The Rose"
+      },
+      {
+        "src": "photos/palo-brunch/rose-menu.jpg",
+        "alt": "The menu cover at The Rose"
+      }
+    ],
+    "destination": null,
+    "url": "https://www.instagram.com/frontieradventurers/p/DgdIfdfESKF/",
+    "source": "Instagram, 2 December 2026"
+  },
+  {
     "id": "regal-view",
     "name": "The Regal View Restaurant & Lounge",
     "location": "Disneyland Paris",

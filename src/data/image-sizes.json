@@ -1164,5 +1164,269 @@
         "width": 1500
       }
     ]
+  },
+  "photos/palo-brunch/interior.jpg": {
+    "width": 1500,
+    "height": 1980,
+    "variants": [
+      {
+        "src": "optimized/photos/palo-brunch/interior-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/palo-brunch/interior-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/palo-brunch/interior-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/palo-brunch/interior-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/palo-brunch/mimosa.jpg": {
+    "width": 1500,
+    "height": 1980,
+    "variants": [
+      {
+        "src": "optimized/photos/palo-brunch/mimosa-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/palo-brunch/mimosa-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/palo-brunch/mimosa-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/palo-brunch/mimosa-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/palo-brunch/bread.jpg": {
+    "width": 1500,
+    "height": 1980,
+    "variants": [
+      {
+        "src": "optimized/photos/palo-brunch/bread-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/palo-brunch/bread-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/palo-brunch/bread-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/palo-brunch/bread-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/palo-brunch/antipasti.jpg": {
+    "width": 1500,
+    "height": 1980,
+    "variants": [
+      {
+        "src": "optimized/photos/palo-brunch/antipasti-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/palo-brunch/antipasti-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/palo-brunch/antipasti-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/palo-brunch/antipasti-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/palo-brunch/eggs-benedict.jpg": {
+    "width": 1500,
+    "height": 1980,
+    "variants": [
+      {
+        "src": "optimized/photos/palo-brunch/eggs-benedict-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/palo-brunch/eggs-benedict-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/palo-brunch/eggs-benedict-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/palo-brunch/eggs-benedict-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/palo-brunch/pancakes.jpg": {
+    "width": 1500,
+    "height": 1980,
+    "variants": [
+      {
+        "src": "optimized/photos/palo-brunch/pancakes-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/palo-brunch/pancakes-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/palo-brunch/pancakes-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/palo-brunch/pancakes-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/palo-brunch/pizza.jpg": {
+    "width": 1500,
+    "height": 1980,
+    "variants": [
+      {
+        "src": "optimized/photos/palo-brunch/pizza-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/palo-brunch/pizza-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/palo-brunch/pizza-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/palo-brunch/pizza-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/palo-brunch/pizza-two.jpg": {
+    "width": 1500,
+    "height": 1980,
+    "variants": [
+      {
+        "src": "optimized/photos/palo-brunch/pizza-two-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/palo-brunch/pizza-two-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/palo-brunch/pizza-two-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/palo-brunch/pizza-two-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/palo-brunch/lasagna.jpg": {
+    "width": 1500,
+    "height": 1980,
+    "variants": [
+      {
+        "src": "optimized/photos/palo-brunch/lasagna-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/palo-brunch/lasagna-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/palo-brunch/lasagna-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/palo-brunch/lasagna-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/palo-brunch/panna-cotta.jpg": {
+    "width": 1500,
+    "height": 1980,
+    "variants": [
+      {
+        "src": "optimized/photos/palo-brunch/panna-cotta-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/palo-brunch/panna-cotta-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/palo-brunch/panna-cotta-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/palo-brunch/panna-cotta-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/palo-brunch/the-rose.jpg": {
+    "width": 1500,
+    "height": 1980,
+    "variants": [
+      {
+        "src": "optimized/photos/palo-brunch/the-rose-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/palo-brunch/the-rose-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/palo-brunch/the-rose-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/palo-brunch/the-rose-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/palo-brunch/rose-menu.jpg": {
+    "width": 1500,
+    "height": 1980,
+    "variants": [
+      {
+        "src": "optimized/photos/palo-brunch/rose-menu-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/palo-brunch/rose-menu-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/palo-brunch/rose-menu-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/palo-brunch/rose-menu-1500.webp",
+        "width": 1500
+      }
+    ]
   }
 }
