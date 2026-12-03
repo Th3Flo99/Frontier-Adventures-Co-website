@@ -143,8 +143,10 @@ export interface FoodItem {
   type: 'snack' | 'restaurant' | string;
   trip?: string;
   review: string;
-  /** Score from 1 to 5 per crew member who tasted it, e.g. { "Megan": 5 }. Halves are allowed. */
+  /** Score from 1 to 5 per crew member who tasted it, e.g. { "Megan": 5 }. Halves are allowed. Leave empty when no one is named. */
   scores: Record<string, number>;
+  /** Overall mark out of 5 when `scores` names nobody. Ignored once someone is named. */
+  rating?: number;
   /** Hero photo, a path inside public/ (remote images are never shown) */
   image?: string;
   /**
@@ -163,9 +165,15 @@ export const foodItems = foodData as FoodItem[];
 /** Who has put a score in the ledger, in order of first appearance */
 export const foodScorers = [...new Set(foodItems.flatMap((f) => Object.keys(f.scores)))];
 
+const foodScore = (f: FoodItem) => {
+  const named = Object.values(f.scores);
+  return named.length ? average(f.scores) : f.rating ?? NaN;
+};
+
 const foodEntries: Entry[] = foodItems.map((f) => {
   const destination = destinationById(f.destination);
-  const score = average(f.scores);
+  const named = Object.keys(f.scores).length > 0;
+  const score = foodScore(f);
   const cats: CategoryId[] = ['food'];
   // A cruise entry not yet tied to one sailing still belongs in the cruise chapter
   if (destination?.kind === 'cruise' || (!destination && /cruise/i.test(f.location))) cats.push('cruises');
@@ -181,7 +189,9 @@ const foodEntries: Entry[] = foodItems.map((f) => {
     place: f.location,
     url: href(`food#${f.id}`),
     score,
-    scoreLabel: `Crew average ${score.toFixed(1)} out of 5`,
+    scoreLabel: named
+      ? `Crew average ${score.toFixed(1)} out of 5`
+      : `${score.toFixed(1)} out of 5`,
     trip: f.trip,
     image: f.image,
   };

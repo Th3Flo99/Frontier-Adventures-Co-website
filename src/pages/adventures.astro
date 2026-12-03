@@ -357,7 +357,7 @@ const scoreText = (e: Entry) => (e.kind === 'food' ? e.score.toFixed(1) : String
           <h2 id="food-title" class="display chapter-title mt-5 text-parchment-light reveal">{foodChapter.title}</h2>
           <p class="lede mt-7 reveal" style="--reveal-delay: 120ms">{foodChapter.description}</p>
           <p class="fell food-note reveal" style="--reveal-delay: 160ms">
-            The ledger keeps the crew average out of five, highest first.{scorers.length > 0 && ` Scores so far are from ${scorerNames}.`} Ties are settled at the table.
+            The ledger keeps the crew average out of five, highest first.{scorers.length > 0 && ` Named scores so far are from ${scorerNames}.`} Ties are settled at the table.
           </p>
         </div>
         <figure class="food-plate">

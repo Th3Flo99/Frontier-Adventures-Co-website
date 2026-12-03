@@ -29,13 +29,16 @@ const allPortrait = (shots: Shot[]) =>
 
 const items = food.map((item) => {
   const scores = Object.entries(item.scores as Record<string, number>);
-  const avg = scores.reduce((sum, [, score]) => sum + score, 0) / scores.length;
+  const avgNum = scores.length
+    ? scores.reduce((sum, [, score]) => sum + score, 0) / scores.length
+    : item.rating ?? NaN;
   const shots = shotsFor(item);
   const gallery = shots.slice(1);
   return {
     ...item,
     scores,
-    avg: avg.toFixed(1),
+    avg: avgNum.toFixed(1),
+    avgLabel: scores.length ? 'Crew average' : 'Overall',
     kind: typeLabel[item.type] ?? item.type,
     hero: shots[0] ?? null,
     gallery,
@@ -50,7 +53,12 @@ const count = (type: string) => items.filter((item) => item.type === type).lengt
 const scorers = foodScorers;
 const empty = items.length === 0;
 const scorerNames = new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunction' }).format(scorers);
-const scoredBy = scorers.length ? `scored from 1 to 5 by ${scorerNames}` : 'scored from 1 to 5';
+const everyScoreNamed = items.every((item) => item.scores.length > 0);
+const scoredBy = !scorers.length
+  ? 'scored from 1 to 5'
+  : everyScoreNamed
+    ? `scored from 1 to 5 by ${scorerNames}`
+    : `scored from 1 to 5. Named scores are from ${scorerNames}`;
 const filters = [
   { id: 'all', label: 'All', total: items.length },
   { id: 'snack', label: 'Snacks', total: count('snack') },
@@ -151,10 +159,10 @@ const strike = 'M2.4 18.6 36.6 5.6';
             <span class="fare-leader" aria-hidden="true"></span>
 
             <p class="fare-avg">
-              <span class="sr-only">Crew average </span>
+              <span class="sr-only">{item.avgLabel} </span>
               <span class="display fare-avg-num">{item.avg}</span>
               <span class="fell fare-avg-of">out of five</span>
-              <span class="fare-avg-label" aria-hidden="true">Crew average</span>
+              <span class="fare-avg-label" aria-hidden="true">{item.avgLabel}</span>
             </p>
 
             <p class="fell fare-place">{item.location}</p>
@@ -194,6 +202,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
               )}
             </div>
 
+            {item.scores.length > 0 && (
             <ul class="tally" aria-label={`Scores for ${item.name}`}>
               {item.scores.map(([person, score]) => (
                 <li>
@@ -206,6 +215,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
                 </li>
               ))}
             </ul>
+            )}
           </article>
         ))}
       </div>
