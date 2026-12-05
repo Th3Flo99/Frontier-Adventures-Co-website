@@ -1,0 +1,327 @@
+---
+// Home page: the ship's log. Every cruise in destinations.json as a line let down from one
+// rail, its length to scale with the nautical miles sailed, and each port of call knotted on
+// where it falls along the sailed track. Nothing here is typed in: the totals, the lengths and
+// the positions are all worked out from the voyage data, so a new voyage simply adds a line.
+import { destinations, voyageDates } from '../lib/adventures';
+import { href } from '../lib/paths';
+
+type Point = [number, number];
+const NM_RADIUS = 3440.065; // the Earth's mean radius in nautical miles
+const rad = (deg: number) => (deg * Math.PI) / 180;
+const distance = ([lon1, lat1]: Point, [lon2, lat2]: Point) => {
+  const h =
+    Math.sin(rad(lat2 - lat1) / 2) ** 2 +
+    Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(rad(lon2 - lon1) / 2) ** 2;
+  return 2 * NM_RADIUS * Math.asin(Math.sqrt(h));
+};
+
+const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const number = (n: number) => new Intl.NumberFormat('en-GB').format(n);
+const count = (n: number, one: string, many = `${one}s`) => `${number(n)} ${n === 1 ? one : many}`;
+
+const voyages = destinations
+  .filter((d) => d.voyage && d.voyage.nauticalMiles && d.voyage.track?.length > 1)
+  .sort((a, b) => a.voyage!.start.localeCompare(b.voyage!.start))
+  .map((d, i) => {
+    const v = d.voyage!;
+    const track = v.track as Point[];
+    // Distance run at each point of the track, then each port of call at its nearest point
+    const run = [0];
+    for (let n = 1; n < track.length; n++) run.push(run[n - 1] + distance(track[n - 1], track[n]));
+    const whole = run[run.length - 1];
+    const calls = v.calls
+      .map((call) => {
+        let nearest = 0;
+        track.forEach((point, n) => {
+          if (distance(point, [call.lon, call.lat]) < distance(track[nearest], [call.lon, call.lat])) nearest = n;
+        });
+        return { name: call.name, country: call.country, at: run[nearest] / whole };
+      })
+      .sort((a, b) => a.at - b.at);
+    return {
+      id: d.id,
+      no: roman[i] ?? String(i + 1),
+      ship: v.ship,
+      dates: voyageDates(v.start, v.end),
+      nights: v.nights,
+      miles: v.nauticalMiles as number,
+      from: v.ports[0],
+      back: v.ports[v.ports.length - 1],
+      calls,
+    };
+  });
+
+const totalMiles = voyages.reduce((sum, v) => sum + v.miles, 0);
+const totalNights = voyages.reduce((sum, v) => sum + v.nights, 0);
+const totalCalls = voyages.reduce((sum, v) => sum + v.calls.length, 0);
+const countries = new Set(voyages.flatMap((v) => v.calls.map((c) => c.country))).size;
+const longest = Math.max(...voyages.map((v) => v.miles), 1);
+---
+
+{voyages.length > 0 && (
+<section id="ships-log" class="log surface-paper grain section" aria-labelledby="ships-log-title">
+  <div class="shell log-grid">
+    <div class="log-head">
+      <p class="eyebrow reveal">The ship’s log · Drawn to scale</p>
+      <h2 id="ships-log-title" class="display chapter-title log-title mt-5 reveal">
+        <span class="log-miles">{number(totalMiles)}</span> Nautical Miles, So Far.
+      </h2>
+      <p class="lede mt-7 reveal" style="--reveal-delay: 120ms">
+        Every line is one sailing, let down to scale: the longer the line, the further the ship went. The knots are the ports, tied on where they fell along the route.
+      </p>
+
+      <dl class="log-tally reveal" style="--reveal-delay: 200ms">
+        <div><dt>{voyages.length === 1 ? 'Sailing' : 'Sailings'}</dt><dd class="display">{number(voyages.length)}</dd></div>
+        <div><dt>{totalNights === 1 ? 'Night at sea' : 'Nights at sea'}</dt><dd class="display">{number(totalNights)}</dd></div>
+        <div><dt>{totalCalls === 1 ? 'Port of call' : 'Ports of call'}</dt><dd class="display">{number(totalCalls)}</dd></div>
+        <div><dt>{countries === 1 ? 'Country called at' : 'Countries called at'}</dt><dd class="display">{number(countries)}</dd></div>
+      </dl>
+
+      <p class="log-more reveal" style="--reveal-delay: 260ms">
+        <a href={href('adventures#cruises')} class="link">Read the cruise chapter <span class="arrow" aria-hidden="true">→</span></a>
+      </p>
+    </div>
+
+    <ol class="log-lines" role="list" style={`--longest: ${longest}`}>
+      {voyages.map((v, i) => (
+        <li class="sailing reveal" style={`--reveal-delay: ${i * 140}ms; --miles: ${v.miles}`}>
+          <div class="voyage-head">
+            <p class="fell voyage-no">No. {v.no}</p>
+            <h3 class="display voyage-ship">{v.ship}</h3>
+            <p class="voyage-when">{v.dates}<span class="sr-only">, </span><span class="voyage-nights">{count(v.nights, 'night')}</span></p>
+          </div>
+
+          <div class="sailing-body">
+          <!-- The line itself is a picture of the list below it, which carries the same ports in order -->
+          <ol class="drop" aria-label={`Ports of the ${v.ship} sailing, in order`}>
+            <li class="knot knot-end" style="--at: 0">
+              <span class="knot-name">{v.from}</span>
+            </li>
+            {v.calls.map((call) => (
+              <li class="knot" style={`--at: ${call.at.toFixed(4)}`}>
+                <span class="knot-name">{call.name}</span>
+              </li>
+            ))}
+            <li class="knot knot-end knot-last" style="--at: 1">
+              <span class="knot-name">{v.back}</span>
+            </li>
+          </ol>
+
+          <p class="voyage-total">
+            <span class="display voyage-miles">{number(v.miles)}</span>
+            <span class="voyage-unit">nautical miles</span>
+          </p>
+          <p class="voyage-chart">
+            <a href="#expedition-map" class="link" data-chart-dest={v.id}>
+              On the chart <span class="arrow-up" aria-hidden="true">↑</span>
+            </a>
+          </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+)}
+
+<style>
+  .log { overflow: hidden; }
+  .log-grid { display: grid; gap: clamp(2.75rem, 7vw, 4rem); }
+  .log-title { color: var(--mahogany); }
+  .log-miles { font-variant-numeric: lining-nums; white-space: nowrap; }
+
+  /* The tally: a ruled column of figures, as in the margin of a log */
+  .log-tally {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.5rem;
+    max-width: 26rem;
+    margin-top: 2.25rem;
+    border-top: 1px solid rgb(72 42 27 / 0.45);
+  }
+  .log-tally > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid rgb(72 42 27 / 0.22);
+  }
+  .log-tally dt {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(72 42 27 / 0.86);
+  }
+  .log-tally dd {
+    font-size: 1.6rem;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+    color: var(--mahogany);
+  }
+  .log-more { margin-top: 1.9rem; }
+  .log-more .link { min-height: 2.75rem; align-items: flex-end; }
+
+  /* ---------- The lines ---------- */
+  .log-lines {
+    /* Pixels of line per nautical mile */
+    --nm: 0.2px;
+    display: grid;
+    gap: 3rem;
+  }
+  .sailing { min-width: 0; }
+  /* The rail every line hangs from */
+  .voyage-head {
+    padding-top: 1rem;
+    border-top: 2px solid var(--mahogany);
+    min-height: 0;
+  }
+  .voyage-no { font-size: 1.05rem; color: rgb(72 42 27 / 0.82); }
+  .voyage-ship {
+    margin-top: 0.2rem;
+    font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.9rem);
+    line-height: 1.1;
+    color: var(--mahogany);
+  }
+  .voyage-when {
+    margin-top: 0.45rem;
+    font-size: 0.92rem;
+    color: rgb(44 25 15 / 0.86);
+  }
+  .voyage-nights { display: block; white-space: nowrap; color: rgb(72 42 27 / 0.86); }
+
+  .drop {
+    position: relative;
+    height: calc(var(--miles) * var(--nm));
+    margin: 1.6rem 0 0 0.6rem;
+  }
+  /* The line: drawn from the rail downwards when the entry comes into view */
+  .drop::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--mahogany);
+    transform-origin: top;
+    transition: transform 1.8s var(--ease-out) 0.15s;
+  }
+  :global(.js) .sailing:not(.visible) .drop::before { transform: scaleY(0); }
+
+  .knot {
+    position: absolute;
+    left: 0;
+    top: calc(var(--at) * 100%);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    height: 0;
+    padding-left: 1.05rem;
+    white-space: nowrap;
+    transition: opacity 0.6s var(--ease-out);
+    /* Each knot appears as the line reaches it */
+    transition-delay: calc(0.25s + var(--at) * 1.4s);
+  }
+  :global(.js) .sailing:not(.visible) .knot { opacity: 0; }
+  .knot::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: -4.5px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--mahogany);
+    border-radius: 50%;
+    background: var(--parchment-light);
+  }
+  .knot-name {
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--mahogany-deep);
+  }
+  /* Where the sailing began and ended: a filled diamond and the port in small capitals */
+  .knot-end::before {
+    left: -4px;
+    top: -4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 0;
+    background: var(--mahogany);
+    transform: rotate(45deg);
+  }
+  .knot-end .knot-name {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mahogany);
+  }
+
+  .voyage-total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.5rem;
+    margin-top: 1.5rem;
+  }
+  .voyage-miles {
+    font-size: clamp(1.9rem, 1.6rem + 1.2vw, 2.5rem);
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+    color: var(--mahogany);
+  }
+  .voyage-unit { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 1.1rem; white-space: nowrap; color: rgb(72 42 27 / 0.86); }
+  .voyage-chart { margin-top: 0.6rem; }
+  .voyage-chart .link { min-height: 2.75rem; align-items: flex-end; font-size: 0.74rem; }
+  .arrow-up { display: inline-block; transition: transform 0.45s var(--ease-out); }
+  .voyage-chart .link:hover .arrow-up { transform: translateY(-0.25rem); }
+
+  @media (min-width: 720px) {
+    .log-lines {
+      --nm: 0.25px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 clamp(1rem, 2.4vw, 2rem);
+      align-items: start;
+    }
+    /* Headings of different lengths must not push one line lower than its neighbours: the
+       heads share one row (subgrid), with a fixed height where subgrid is not supported */
+    .voyage-head { min-height: 9.75rem; }
+    @supports (grid-template-rows: subgrid) {
+      .log-lines { grid-template-rows: auto auto; }
+      .sailing { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+      .voyage-head { min-height: 0; }
+    }
+  }
+  @media (min-width: 1100px) {
+    .log-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: clamp(3rem, 6vw, 5.5rem);
+      align-items: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .drop::before,
+    .knot,
+    .arrow-up { transition: none; }
+  }
+</style>
+
+<script>
+  import { onPage } from '../scripts/lifecycle';
+
+  // "On the chart" opens that voyage on the expedition map above. The link already scrolls
+  // there on its own; with JavaScript the chart is also turned to the right destination.
+  onPage((signal) => {
+    document.querySelectorAll<HTMLAnchorElement>('[data-chart-dest]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const pin = document.querySelector<HTMLButtonElement>(`#expedition-map [data-dest="${link.dataset.chartDest}"]`);
+        if (pin && pin.getAttribute('aria-pressed') !== 'true') pin.click();
+      }, { signal });
+    });
+  });
+</script>
