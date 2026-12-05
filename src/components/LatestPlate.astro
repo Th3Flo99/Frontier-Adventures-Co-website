@@ -1,0 +1,221 @@
+---
+// Home page, straight under the title card: the newest entry in the food ledger, led by its
+// own photographs. It is the first thing a returning visitor has not seen yet, so it comes
+// before the chapters. Everything is read from food.json: the newest `date` wins, and with
+// no dates the first entry in the file.
+import LocalPhoto from './LocalPhoto.astro';
+import { foodItems } from '../lib/adventures';
+import { href } from '../lib/paths';
+
+const item = [...foodItems].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0];
+
+const dated = /^(\d{4})-(\d{2})-(\d{2})$/.exec(item?.date ?? '');
+const when = dated
+  ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+      new Date(Date.UTC(Number(dated[1]), Number(dated[2]) - 1, Number(dated[3])))
+    )
+  : null;
+
+const named = Object.values(item?.scores ?? {});
+const value = named.length ? named.reduce((sum, score) => sum + score, 0) / named.length : item?.rating ?? NaN;
+const score = Number.isFinite(value) ? value.toFixed(1) : null;
+const scoreLabel = named.length ? 'Crew average' : 'Overall';
+const kind = item?.type === 'restaurant' ? 'Restaurant' : item?.type === 'snack' ? 'Snack' : item?.type;
+
+// Three prints on the table: the entry's lead photograph, the dish the review calls the
+// favourite when there is one, and the next plates in order.
+const listed = (item?.photos ?? []).filter((photo) => photo.src && !photo.src.startsWith('http'));
+const lead = listed.find((photo) => photo.src === item?.image) ?? listed[0];
+const star = listed.find((photo) => photo.star && photo !== lead);
+const rest = listed.filter((photo) => photo !== lead && photo !== star);
+const prints = lead ? [lead, ...(star ? [rest[0], star] : rest.slice(0, 2))].filter(Boolean) : [];
+
+// The opening of the review, cut at a sentence end
+const sentences = item?.review.match(/[^.!?]+[.!?]+/g) ?? [];
+let opening = '';
+for (const sentence of sentences) {
+  if ((opening + sentence).length > 170 && opening) break;
+  opening += sentence;
+}
+---
+
+{item && (
+<section class="latest surface-deep grain" aria-labelledby="latest-title">
+  <div class="shell latest-grid">
+    <div class="latest-copy">
+      <p class="eyebrow reveal"><span>Latest in the food ledger{when && <> · <time datetime={item.date}>{when}</time></>}</span></p>
+      <h2 id="latest-title" class="display latest-title text-parchment-light">
+        <!-- The whole section is one large target for this link (see .latest-link::after). The
+             heading has no .reveal: its transform would become the box that target is measured from. -->
+        <a href={href(`food/${item.id}`)} class="latest-link">{item.name}</a>
+      </h2>
+      <p class="fell latest-place reveal" style="--reveal-delay: 120ms">{kind}, {item.location}</p>
+
+      {score && (
+        <p class="latest-score reveal" style="--reveal-delay: 160ms">
+          <span class="sr-only">{scoreLabel}: </span>
+          <span class="display latest-num">{score}</span>
+          <span class="fell latest-of">out of five</span>
+        </p>
+      )}
+
+      {opening && <p class="latest-opening reveal" style="--reveal-delay: 200ms">{opening.trim()}</p>}
+
+      <p class="latest-actions reveal" style="--reveal-delay: 260ms">
+        <a href={href(`food/${item.id}`)} class="btn btn-brass latest-go">
+          Open the entry<span class="sr-only">: {item.name}</span> <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a href={href('food')} class="link latest-all">The whole ledger <span class="arrow" aria-hidden="true">→</span></a>
+      </p>
+    </div>
+
+    {prints.length > 0 && (
+      <ul class="prints" role="list" style={`--prints: ${prints.length}`}>
+        {prints.map((print, i) => (
+          <li class="print" style={`--n: ${i}`}>
+            <figure>
+              <div class="print-shot unveil" style={`--reveal-delay: ${120 + i * 160}ms`}>
+                <LocalPhoto
+                  src={print.src}
+                  alt={print.alt}
+                  sizes="(min-width: 1024px) 260px, 31vw"
+                  class="photo-grade"
+                />
+              </div>
+              {print.course && (
+                <figcaption class="print-caption reveal" style={`--reveal-delay: ${300 + i * 160}ms`}>
+                  <span class="print-course">{print.course}</span>
+                  {print.star && <span class="fell print-star">The favourite</span>}
+                </figcaption>
+              )}
+            </figure>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>
+)}
+
+<style>
+  .latest {
+    position: relative;
+    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3.5rem, 8vw, 6.5rem);
+    border-top: 1px solid rgb(196 154 80 / 0.28);
+    overflow: hidden;
+  }
+  .latest-grid { display: grid; gap: clamp(2.25rem, 6vw, 3.5rem); }
+
+  .latest-title {
+    margin-top: 1.25rem;
+    font-size: clamp(2.3rem, 1.5rem + 3.8vw, 4.4rem);
+    line-height: 1.04;
+    overflow-wrap: break-word;
+  }
+  .latest-place { margin-top: 0.7rem; font-size: 1.2rem; color: rgb(232 211 165 / 0.82); }
+
+  .latest-score {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 0.6rem;
+    margin-top: 1.6rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(196 154 80 / 0.32);
+    max-width: 30rem;
+  }
+  .latest-num {
+    font-size: clamp(3.2rem, 2.6rem + 2.6vw, 4.8rem);
+    line-height: 0.8;
+    letter-spacing: -0.03em;
+    color: var(--gold-bright);
+    font-variant-numeric: lining-nums;
+  }
+  .latest-of { font-size: 1.2rem; color: rgb(232 211 165 / 0.8); white-space: nowrap; }
+
+  .latest-opening {
+    max-width: 30rem;
+    margin-top: 1.4rem;
+    color: rgb(232 211 165 / 0.9);
+    text-wrap: pretty;
+  }
+  .latest-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 1.9rem;
+  }
+  /* One large target: the title link's hit area is the whole section, photographs included.
+     The button and the second link sit above it so they can still be chosen. */
+  .latest-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .latest-link:focus-visible { outline: none; }
+  .latest-link:focus-visible::after { outline: 2px solid var(--gold-bright); outline-offset: -6px; }
+  .latest-actions { position: relative; z-index: 2; }
+  .latest-all { min-height: 2.75rem; align-items: flex-end; }
+
+  /* ---------- The prints ---------- */
+  .prints {
+    display: grid;
+    grid-template-columns: repeat(var(--prints), minmax(0, 1fr));
+    gap: clamp(0.6rem, 2vw, 1.25rem);
+    align-items: start;
+  }
+  /* Laid down one a little lower than the last, like prints dealt onto a table */
+  .print:nth-child(2) { margin-top: clamp(1.25rem, 4vw, 3rem); }
+  .print:nth-child(3) { margin-top: clamp(0.5rem, 1.6vw, 1.25rem); }
+  .print-shot {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--jungle);
+  }
+  .print-shot :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.8s var(--ease-out), transform 1.4s var(--ease-out);
+  }
+  .print-shot::after {
+    content: '';
+    position: absolute;
+    inset: clamp(0.3rem, 1vw, 0.6rem);
+    border: 1px solid rgb(232 211 165 / 0.5);
+    pointer-events: none;
+    transition: inset 0.6s var(--ease-out), border-color 0.6s var(--ease-out);
+  }
+  @media (hover: hover) {
+    .latest:hover .print-shot :global(img) { filter: none; transform: scale(1.03); }
+    .latest:hover .print-shot::after { inset: clamp(0.5rem, 1.4vw, 0.9rem); border-color: var(--gold-bright); }
+  }
+  .print-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.6rem;
+    padding-top: 0.7rem;
+  }
+  .print-course {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--parchment-light);
+  }
+  .print-star { font-size: 1rem; color: var(--gold-bright); }
+
+  @media (min-width: 1024px) {
+    .latest-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: clamp(3rem, 6vw, 5.5rem);
+      align-items: center;
+    }
+    .print-course { font-size: 0.7rem; letter-spacing: 0.2em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .print-shot :global(img),
+    .print-shot::after { transition: none; }
+  }
+</style>

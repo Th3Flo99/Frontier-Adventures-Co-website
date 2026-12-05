@@ -161,6 +161,8 @@ export interface FoodItem {
   url?: string;
   /** Short label for that link, e.g. "Instagram, 26 November 2026" */
   source?: string;
+  /** When it was posted, `YYYY-MM-DD` (the date in `source`). The home page leads with the newest entry. */
+  date?: string;
 }
 /** The food ledger as typed data. It can be empty: every page has an honest empty state. */
 export const foodItems = foodData as FoodItem[];
