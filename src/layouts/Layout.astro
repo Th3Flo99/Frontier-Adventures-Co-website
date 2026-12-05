@@ -13,6 +13,9 @@ const {
   title = site.name,
   description = site.description,
   noindex = false,
+  // The closing statement above the footer ends in the three crew channels as large follow
+  // links. Pages that already end on those channels (home, contact) pass followCloser={false}.
+  followCloser = true,
 } = Astro.props;
 
 // Absolute URLs for link previews (WhatsApp, iMessage, X, ...) and search engines.
@@ -197,6 +200,37 @@ const jsonLd = {
         <div class="footer-statement">
           <p class="eyebrow no-rule">Until the next entry</p>
           <p class="display footer-title">The Adventure Continues.</p>
+          {followCloser && (
+            <p class="fell closer-lede">Between journal entries it continues on our channels. Pick one and come along.</p>
+          )}
+        </div>
+
+        {followCloser && (
+          <ul class="closer-channels">
+            {mainSocials.map((s, i) => (
+              <li>
+                <a href={s.url} target="_blank" rel="noopener" class="closer-channel">
+                  <span class="fell closer-no" aria-hidden="true">{roman[i]}.</span>
+                  <span class="display closer-name">{s.label}</span>
+                  <span class="closer-about">
+                    <span class="fell closer-handle">{s.handle}</span>
+                    <span class="closer-blurb">{s.blurb}</span>
+                  </span>
+                  <span class="closer-go">Follow <span class="closer-arrow" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <!-- Pass the page on: the phone's own share sheet where there is one, otherwise the link
+             is copied. Needs JavaScript, so it only appears once the script has run. -->
+        <div class="closer-share" data-share hidden>
+          <p class="fell closer-share-note">Know someone who would enjoy this page?</p>
+          <button type="button" class="btn btn-ghost" data-share-btn data-url={noindex ? siteUrl : canonicalUrl}>
+            <span data-share-label>Send it to a friend</span>
+          </button>
+          <p class="sr-only" role="status" data-share-status></p>
         </div>
 
         <div class="ornament" aria-hidden="true"><span></span></div>
@@ -282,6 +316,37 @@ const jsonLd = {
       });
 
       onPage((signal) => {
+        // ----- Closing statement: pass the page on -----
+        // The share sheet of the phone where there is one; otherwise the link goes on the clipboard.
+        const share = document.querySelector<HTMLElement>('[data-share]');
+        const shareBtn = share?.querySelector<HTMLButtonElement>('[data-share-btn]');
+        const shareLabel = share?.querySelector<HTMLElement>('[data-share-label]');
+        const shareStatus = share?.querySelector<HTMLElement>('[data-share-status]');
+        if (share && shareBtn && shareLabel && (navigator.share || navigator.clipboard)) {
+          share.hidden = false;
+          const rest = shareLabel.textContent ?? '';
+          let back = 0;
+          shareBtn.addEventListener('click', async () => {
+            const url = shareBtn.dataset.url ?? location.href;
+            try {
+              if (navigator.share) {
+                await navigator.share({ title: document.title, url });
+                return;
+              }
+              await navigator.clipboard.writeText(url);
+              shareLabel.textContent = 'Link copied';
+              if (shareStatus) shareStatus.textContent = 'The link to this page is copied.';
+              window.clearTimeout(back);
+              back = window.setTimeout(() => {
+                shareLabel.textContent = rest;
+                if (shareStatus) shareStatus.textContent = '';
+              }, 2600);
+            } catch {
+              // The visitor closed the share sheet, or the browser refused: nothing to report
+            }
+          }, { signal });
+        }
+
         // ----- Header state -----
         const header = document.getElementById('site-header');
         const setScrolled = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
@@ -652,6 +717,108 @@ const jsonLd = {
     font-size: clamp(2.6rem, 1.2rem + 7vw, 7rem);
     color: var(--parchment-light);
   }
+  .closer-lede {
+    max-width: 30rem;
+    margin: 1.4rem auto 0;
+    font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem);
+    line-height: 1.35;
+    color: rgb(232 211 165 / 0.9);
+    text-wrap: balance;
+  }
+
+  /* The three crew channels as a departure board: one wide row each. On hover the row turns to
+     paper and the type to mahogany, so the whole line reads as one large button. */
+  .closer-channels {
+    border-top: 1px solid rgb(196 154 80 / 0.4);
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+  }
+  .closer-channels li { border-bottom: 1px solid rgb(196 154 80 / 0.4); }
+  .closer-channel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'name go' 'about about';
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    padding: 1.35rem 0.25rem 1.45rem;
+    color: var(--parchment-light);
+    isolation: isolate;
+    transition: color 0.45s var(--ease-out), padding 0.6s var(--ease-out);
+  }
+  .closer-channel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, var(--parchment-light), var(--parchment));
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.55s var(--ease-out);
+  }
+  .closer-no { display: none; font-size: 1.2rem; color: rgb(232 211 165 / 0.7); }
+  .closer-name {
+    grid-area: name;
+    font-size: clamp(2.2rem, 1.3rem + 4.6vw, 4.6rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .closer-about { grid-area: about; display: grid; gap: 0.15rem; }
+  .closer-handle { font-size: 1.15rem; color: var(--gold-bright); overflow-wrap: anywhere; }
+  .closer-blurb { font-size: 0.98rem; color: rgb(232 211 165 / 0.82); }
+  .closer-go {
+    grid-area: go;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    white-space: nowrap;
+  }
+  .closer-arrow { display: inline-block; transition: transform 0.5s var(--ease-out); }
+  .closer-no,
+  .closer-handle,
+  .closer-blurb,
+  .closer-go { transition: color 0.45s var(--ease-out); }
+  @media (hover: hover) {
+    .closer-channel:hover { color: var(--mahogany-deep); padding-inline: 1.25rem; }
+    .closer-channel:hover::before { transform: scaleY(1); }
+    .closer-channel:hover .closer-no,
+    .closer-channel:hover .closer-handle,
+    .closer-channel:hover .closer-go { color: var(--mahogany); }
+    .closer-channel:hover .closer-blurb { color: rgb(44 25 15 / 0.86); }
+    .closer-channel:hover .closer-arrow { transform: translate(0.25rem, -0.25rem); }
+  }
+  .closer-channel:active { color: var(--mahogany-deep); }
+  .closer-channel:active::before { transform: scaleY(1); }
+  .closer-channel:active .closer-handle,
+  .closer-channel:active .closer-go { color: var(--mahogany); }
+  .closer-channel:active .closer-blurb { color: rgb(44 25 15 / 0.86); }
+  @media (min-width: 860px) {
+    .closer-channel {
+      grid-template-columns: 3.5rem minmax(0, 1.15fr) minmax(0, 1fr) auto;
+      grid-template-areas: 'no name about go';
+      column-gap: 1.5rem;
+      align-items: center;
+      padding-block: 1.6rem 1.8rem;
+    }
+    .closer-no { display: block; grid-area: no; }
+  }
+
+  .closer-share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 1.75rem;
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+    text-align: center;
+  }
+  .closer-share[hidden] { display: none; }
+  .closer-share-note { font-size: 1.25rem; color: rgb(232 211 165 / 0.88); }
+
   .footer-grid {
     display: grid;
     gap: 2.5rem;
@@ -699,5 +866,8 @@ const jsonLd = {
     .site-menu,
     :global(.menu-open) .site-menu { transition: none; }
     .menu-list li { opacity: 1; transform: none; }
+    .closer-channel,
+    .closer-channel::before,
+    .closer-arrow { transition: none; }
   }
 </style>
