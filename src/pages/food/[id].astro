@@ -1,0 +1,367 @@
+---
+// One page per food entry: /food/<id>/. The ledger (index.astro) shows every entry; this page
+// gives a single one its own address, so a link to it previews with that entry's photographs,
+// name and score (see scripts/share-images.py) and search engines can read it as a review.
+import { existsSync } from 'node:fs';
+import Layout from '../../layouts/Layout.astro';
+import TastingReel from '../../components/TastingReel.astro';
+import { foodItems, type FoodItem } from '../../lib/adventures';
+import { href } from '../../lib/paths';
+import site from '../../data/site.json';
+
+export function getStaticPaths() {
+  return foodItems.map((item) => ({ params: { id: item.id } }));
+}
+
+const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const numeral = (n: number) => roman[n] ?? String(n + 1);
+
+const index = foodItems.findIndex((entry) => entry.id === Astro.params.id);
+const item = foodItems[index];
+const previous = foodItems[index - 1];
+const next = foodItems[index + 1];
+
+const scoreOf = (entry: FoodItem) => {
+  const named = Object.values(entry.scores);
+  const value = named.length ? named.reduce((sum, score) => sum + score, 0) / named.length : entry.rating ?? NaN;
+  return Number.isFinite(value) ? value.toFixed(1) : null;
+};
+
+const scores = Object.entries(item.scores);
+const avg = scoreOf(item);
+const avgLabel = scores.length ? 'Crew average' : 'Overall';
+const kind = item.type === 'restaurant' ? 'Restaurant' : item.type === 'snack' ? 'Snack' : item.type;
+
+// Hero first, then the other local plates (the same order as the ledger)
+const listed = (item.photos ?? []).filter((photo) => photo.src && !photo.src.startsWith('http'));
+const heroSrc = item.image && !item.image.startsWith('http') ? item.image : listed[0]?.src;
+const plates = heroSrc
+  ? [listed.find((photo) => photo.src === heroSrc) ?? { src: heroSrc, alt: `${item.name}, ${item.location}` }, ...listed.filter((photo) => photo.src !== heroSrc)]
+  : [];
+
+// The link preview: the triptych made by scripts/share-images.py, when it has been generated
+const shareFile = `share/food-${item.id}.jpg`;
+const hasShare = existsSync(`public/${shareFile}`);
+const shareAlt = plates.slice(0, 3).map((plate) => plate.alt).join('. ');
+
+// Meta description: the score, then the opening of the review, cut at a sentence end
+const sentences = item.review.match(/[^.!?]+[.!?]+/g) ?? [item.review];
+let opening = '';
+for (const sentence of sentences) {
+  if ((opening + sentence).length > 150 && opening) break;
+  opening += sentence;
+}
+const description = `${item.name}, ${item.location}${avg ? `: ${avg} out of 5` : ''}. ${opening.trim()}`;
+
+const pageUrl = new URL(href(`food/${item.id}`), Astro.site ?? Astro.url).href;
+const structuredData = avg
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Review',
+      name: `${item.name}, ${item.location}`,
+      url: pageUrl,
+      reviewBody: item.review,
+      itemReviewed: { '@type': item.type === 'restaurant' ? 'Restaurant' : 'Thing', name: item.name },
+      reviewRating: { '@type': 'Rating', ratingValue: Number(avg), bestRating: 5, worstRating: 1 },
+      author: { '@type': 'Organization', name: site.name },
+      publisher: { '@type': 'Organization', name: site.name },
+      ...(hasShare ? { image: new URL(href(shareFile), Astro.site ?? Astro.url).href } : {}),
+    }
+  : null;
+---
+
+<Layout
+  title={`${item.name} · Food & Snacks · Frontier Adventurers`}
+  description={description}
+  shareImage={hasShare ? shareFile : undefined}
+  shareImageAlt={hasShare ? shareAlt : undefined}
+  structuredData={structuredData}
+>
+  <article>
+    <header class="entry-head surface-deep grain lantern">
+      <div class="shell entry-head-grid">
+        <div class="entry-title-block">
+          <nav aria-label="Breadcrumb" class="crumb reveal">
+            <a href={href('food')}>Food &amp; Snacks</a>
+            <span aria-hidden="true" class="crumb-sep"></span>
+            <span class="fell">Entry {numeral(index)} of {numeral(foodItems.length - 1)}</span>
+          </nav>
+          <p class="eyebrow reveal" style="--reveal-delay: 60ms">{kind} · {item.location}</p>
+          <h1 class="display entry-title text-parchment-light mt-5 reveal" style="--reveal-delay: 120ms">{item.name}</h1>
+          {item.trip && <p class="fell entry-trip reveal" style="--reveal-delay: 180ms">{item.trip}</p>}
+        </div>
+
+        {avg && (
+          <div class="entry-score reveal" style="--reveal-delay: 220ms">
+            <p class="entry-avg">
+              <span class="sr-only">{avgLabel}: </span>
+              <span class="display entry-avg-num">{avg}</span>
+              <span class="fell entry-avg-of">out of five</span>
+            </p>
+            <p class="entry-avg-label" aria-hidden="true">{avgLabel}</p>
+            {scores.length > 0 && (
+              <ul class="entry-scores" aria-label={`Scores for ${item.name}`}>
+                {scores.map(([person, score]) => (
+                  <li><span>{person}</span><span class="display">{score}<span class="sr-only"> out of 5</span></span></li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </div>
+    </header>
+
+    <div class="entry-body surface-jungle grain">
+      <div class="shell">
+        {plates.length > 0 && (
+          <div class="entry-reel reveal">
+            <TastingReel
+              id={`food-photos-${item.id}`}
+              name={item.name}
+              plates={plates}
+              sourceUrl={item.url}
+              sourceLabel={item.source}
+            />
+          </div>
+        )}
+
+        <div class="entry-columns">
+          <div class="entry-review reveal">
+            <h2 class="eyebrow">The verdict, in full</h2>
+            <p class="entry-text">{item.review}</p>
+          </div>
+
+          <dl class="entry-facts reveal" style="--reveal-delay: 120ms">
+            <div><dt>Where</dt><dd class="fell">{item.location}</dd></div>
+            <div><dt>Filed as</dt><dd class="fell">{kind}</dd></div>
+            {item.trip && <div><dt>Trip</dt><dd class="fell">{item.trip}</dd></div>}
+            {scores.length > 0 && (
+              <div><dt>Scored by</dt><dd class="fell">{new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunction' }).format(scores.map(([person]) => person))}</dd></div>
+            )}
+            {item.url && (
+              <div>
+                <dt>First posted</dt>
+                <dd>
+                  <a href={item.url} class="link" target="_blank" rel="noopener">
+                    {item.source ?? 'Source'}<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </dd>
+              </div>
+            )}
+          </dl>
+        </div>
+
+        <nav class="entry-turn" aria-label="More from the food ledger">
+          {previous ? (
+            <a href={href(`food/${previous.id}`)} class="turn turn-prev">
+              <span class="turn-label"><span class="turn-arrow" aria-hidden="true">←</span> Previous entry</span>
+              <span class="display turn-name">{previous.name}</span>
+              {scoreOf(previous) && <span class="fell turn-score">{scoreOf(previous)} out of five</span>}
+            </a>
+          ) : <span class="turn-gap" aria-hidden="true"></span>}
+          <a href={href('food')} class="turn turn-all">
+            <span class="turn-label">The whole ledger</span>
+            <span class="display turn-name">Food &amp; Snacks</span>
+            <span class="fell turn-score">{foodItems.length === 1 ? 'One entry' : `All ${foodItems.length} entries`}</span>
+          </a>
+          {next ? (
+            <a href={href(`food/${next.id}`)} class="turn turn-next">
+              <span class="turn-label">Next entry <span class="turn-arrow" aria-hidden="true">→</span></span>
+              <span class="display turn-name">{next.name}</span>
+              {scoreOf(next) && <span class="fell turn-score">{scoreOf(next)} out of five</span>}
+            </a>
+          ) : <span class="turn-gap" aria-hidden="true"></span>}
+        </nav>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  /* ---------- Title page ---------- */
+  .entry-head {
+    overflow: hidden;
+    padding-top: calc(var(--header-h) + clamp(2rem, 5vw, 4rem));
+    padding-bottom: clamp(2.75rem, 6vw, 4.5rem);
+  }
+  .entry-head-grid { display: grid; gap: 2.25rem; }
+
+  .crumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.8rem;
+    margin-bottom: 1.75rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--gold);
+    transition: color 0.3s;
+  }
+  .crumb a:hover { color: var(--gold-bright); }
+  .crumb-sep { width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); opacity: 0.8; }
+  .crumb .fell {
+    font-size: 1.05rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: rgb(232 211 165 / 0.8);
+  }
+
+  .entry-title {
+    font-size: clamp(2.5rem, 1.5rem + 4.8vw, 5.2rem);
+    line-height: 1.02;
+    overflow-wrap: break-word;
+  }
+  .entry-trip { margin-top: 1rem; font-size: 1.2rem; color: rgb(232 211 165 / 0.82); }
+
+  .entry-score {
+    max-width: 22rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid rgb(196 154 80 / 0.32);
+  }
+  .entry-avg { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.6rem; }
+  .entry-avg-num {
+    font-size: clamp(4rem, 3rem + 4vw, 6.5rem);
+    line-height: 0.8;
+    letter-spacing: -0.03em;
+    color: var(--gold-bright);
+    font-variant-numeric: lining-nums;
+  }
+  .entry-avg-of { font-size: 1.3rem; color: rgb(232 211 165 / 0.8); white-space: nowrap; }
+  .entry-avg-label {
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgb(232 211 165 / 0.8);
+  }
+  .entry-scores { margin-top: 0.9rem; border-top: 1px solid rgb(232 211 165 / 0.16); }
+  .entry-scores li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.55rem;
+    border-bottom: 1px solid rgb(232 211 165 / 0.14);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(232 211 165 / 0.8);
+  }
+  .entry-scores .display {
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--parchment-light);
+    font-variant-numeric: lining-nums;
+  }
+
+  @media (min-width: 1024px) {
+    .entry-head-grid {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      column-gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: end;
+    }
+  }
+
+  /* ---------- Plates and verdict ---------- */
+  .entry-body {
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    padding-bottom: clamp(4rem, 9vw, 7rem);
+  }
+  .entry-reel { min-width: 0; }
+
+  .entry-columns {
+    display: grid;
+    gap: 2.75rem;
+    margin-top: clamp(2.75rem, 6vw, 4.5rem);
+  }
+  .entry-text {
+    max-width: 40rem;
+    margin-top: 1.4rem;
+    font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem);
+    line-height: 1.6;
+    color: rgb(232 211 165 / 0.92);
+    text-wrap: pretty;
+  }
+
+  .entry-facts { border-top: 1px solid rgb(196 154 80 / 0.32); align-self: start; }
+  .entry-facts > div {
+    display: grid;
+    gap: 0.3rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid rgb(232 211 165 / 0.14);
+  }
+  .entry-facts dt {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .entry-facts dd.fell { font-size: 1.2rem; line-height: 1.3; color: rgb(232 211 165 / 0.9); }
+  .entry-facts .link { min-height: 2.75rem; align-items: flex-end; }
+
+  @media (min-width: 1024px) {
+    .entry-columns {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      column-gap: clamp(2.5rem, 6vw, 5rem);
+    }
+  }
+
+  /* ---------- Turn the page ---------- */
+  .entry-turn {
+    display: grid;
+    margin-top: clamp(3.5rem, 8vw, 6rem);
+    border-top: 1px solid rgb(196 154 80 / 0.4);
+  }
+  .turn {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    padding: 1.5rem 0.25rem 1.6rem;
+    border-bottom: 1px solid rgb(196 154 80 / 0.4);
+    transition: background-color 0.45s var(--ease-out), padding 0.6s var(--ease-out);
+  }
+  .turn-gap { display: none; }
+  .turn-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .turn-arrow { display: inline-block; transition: transform 0.45s var(--ease-out); }
+  .turn-name { font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem); line-height: 1.15; color: var(--parchment-light); }
+  .turn-score { font-size: 1.1rem; color: rgb(232 211 165 / 0.8); }
+  @media (hover: hover) {
+    .turn:hover { background: rgb(232 211 165 / 0.06); padding-inline: 1rem; }
+    .turn-prev:hover .turn-arrow { transform: translateX(-0.3rem); }
+    .turn-next:hover .turn-arrow { transform: translateX(0.3rem); }
+  }
+  @media (min-width: 820px) {
+    .entry-turn { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid rgb(196 154 80 / 0.4); }
+    .turn { border-bottom: 0; padding-inline: 1.25rem; }
+    .turn:hover { padding-inline: 1.25rem; }
+    .turn + .turn,
+    .turn-gap + .turn,
+    .turn + .turn-gap { border-left: 1px solid rgb(196 154 80 / 0.25); }
+    .turn-gap { display: block; }
+    .turn-all { text-align: center; justify-items: center; }
+    .turn-next { text-align: right; justify-items: end; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .turn,
+    .turn-arrow { transition: none; }
+  }
+</style>

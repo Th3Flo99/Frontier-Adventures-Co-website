@@ -189,7 +189,8 @@ const foodEntries: Entry[] = foodItems.map((f) => {
     categories: cats,
     destination,
     place: f.location,
-    url: href(`food#${f.id}`),
+    // Every food entry has a page of its own (src/pages/food/[id].astro)
+    url: href(`food/${f.id}`),
     score,
     scoreLabel: named
       ? `Crew average ${score.toFixed(1)} out of 5`

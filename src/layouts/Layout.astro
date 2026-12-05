@@ -16,6 +16,12 @@ const {
   // The closing statement above the footer ends in the three crew channels as large follow
   // links. Pages that already end on those channels (home, contact) pass followCloser={false}.
   followCloser = true,
+  // Link-preview image for this page: a 1200 x 630 file inside public/, with its alt text.
+  // Pages without their own use the crew photograph.
+  shareImage = 'og-image.jpg',
+  shareImageAlt = 'Five friends standing together in front of Cinderella Castle at Walt Disney World',
+  // Extra schema.org data for this page (an object), next to the site-wide Organization
+  structuredData = null,
 } = Astro.props;
 
 // Absolute URLs for link previews (WhatsApp, iMessage, X, ...) and search engines.
@@ -24,7 +30,8 @@ const {
 const canonicalPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonicalUrl = new URL(canonicalPath, Astro.site ?? Astro.url).href;
 const siteUrl = new URL(base, Astro.site ?? Astro.url).href;
-const ogImage = new URL(`${base}og-image.jpg`, Astro.site ?? Astro.url).href;
+const siteImage = new URL(`${base}og-image.jpg`, Astro.site ?? Astro.url).href;
+const ogImage = new URL(`${base}${shareImage}`, Astro.site ?? Astro.url).href;
 
 // Short list shown in the header on wide screens
 const primaryNav = [
@@ -49,7 +56,10 @@ const indexNav = [
 const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
 const currentPath = stripSlash(Astro.url.pathname);
-const isCurrent = (link: string) => !link.includes('#') && stripSlash(link) === currentPath;
+// A page inside a section (a food entry under Food & Snacks) keeps that section marked
+const isCurrent = (link: string) =>
+  !link.includes('#') &&
+  (stripSlash(link) === currentPath || (link !== base && currentPath.startsWith(`${stripSlash(link)}/`)));
 
 const mainSocials = site.socials.filter((s) => ['youtube', 'instagram', 'tiktok'].includes(s.id));
 const year = new Date().getFullYear();
@@ -62,7 +72,7 @@ const jsonLd = {
   name: site.name,
   url: siteUrl,
   description: site.description,
-  image: ogImage,
+  image: siteImage,
   // The crew photo is not a logo; a logo is only declared once the file exists (see Logo.astro)
   ...(logoFile ? { logo: new URL(`${base}${logoFile}`, Astro.site ?? Astro.url).href } : {}),
   sameAs: site.socials.map((s) => s.url),
@@ -92,13 +102,14 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Five friends standing together in front of Cinderella Castle at Walt Disney World" />
+    <meta property="og:image:alt" content={shareImageAlt} />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
 
     <!-- Mark that JS runs, so reveal animations only hide content when they can also show it
          again. The bundle is a deferred module, which the browser always runs (or gives up on)

@@ -1,8 +1,8 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import TastingReel from '../components/TastingReel.astro';
-import { foodItems as food, foodScorers, type FoodItem } from '../lib/adventures';
-import { href } from '../lib/paths';
+import Layout from '../../layouts/Layout.astro';
+import TastingReel from '../../components/TastingReel.astro';
+import { foodItems as food, foodScorers, type FoodItem } from '../../lib/adventures';
+import { href } from '../../lib/paths';
 
 const typeLabel: Record<string, string> = { snack: 'Snack', restaurant: 'Restaurant' };
 
@@ -169,6 +169,11 @@ const strike = 'M2.4 18.6 36.6 5.6';
 
             <div class="fare-review">
               <p>{item.review}</p>
+              <p class="fare-open">
+                <a href={href(`food/${item.id}`)} class="link">
+                  Open this entry<span class="sr-only">: {item.name}</span> <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              </p>
               {item.url && (
                 <p class="fare-source">
                   <a href={item.url} class="link" target="_blank" rel="noopener">
@@ -435,7 +440,9 @@ const strike = 'M2.4 18.6 36.6 5.6';
     color: rgb(232 211 165 / 0.9);
     text-wrap: pretty;
   }
-  .fare-source { margin-top: 1.15rem; }
+  .fare-open { margin-top: 1.4rem; }
+  .fare-open .link { min-height: 2.75rem; align-items: flex-end; }
+  .fare-source { margin-top: 0.9rem; }
 
   /* Average. Small screens: a leader line from the label to the numeral, as on a menu */
   .fare-avg {
@@ -626,7 +633,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
 </style>
 
 <script>
-  import { onPage } from '../scripts/lifecycle';
+  import { onPage } from '../../scripts/lifecycle';
 
   // Run for every visit to this page, also after a view-transition navigation (lifecycle.ts)
   onPage(() => {

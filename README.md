@@ -72,6 +72,14 @@ Put the official logo in `public/brand/` as `logo.svg`, `logo.png` or `logo.webp
 - `photos` (optional): a list of `{ "src", "alt" }`. `src` is a path inside `public/`. The food page shows them as one "course by course" reel, with `image` (or the first photo if there is no `image`) in front; a plate opens large in a viewer. Give each photo an alt that describes what is actually in the frame. Optional per photo: `course`, a short label such as the dish or the room; `note`, what the review says about that plate, taken from the review's own words (never written for the caption); `star: true` on the dish the review calls the favourite.
 - `destination`: the `id` of an entry in `destinations.json`, or `null`
 
+Every entry also gets a page of its own at `/food/<id>/` (`src/pages/food/[id].astro`), which is what the archive, the map and the home page link to. A link to that page previews with the entry's own photographs: after adding or changing an entry, run this (needs Python with Pillow) and commit the files it writes to `public/share/`:
+
+```bash
+python scripts/share-images.py
+```
+
+Without that file the entry page falls back to the crew photograph for its preview.
+
 ### Reviews (`reviews.json`)
 
 - `id`, `title`, `platform`, `rating` (1 to 5), `url` (link to the original)
@@ -117,7 +125,7 @@ src/
   data/          JSON content
   layouts/       Page shell: header, journal menu, footer, metadata
   lib/           Content library and link helper
-  pages/         Home, crew, adventures, food, reviews, contact, privacy, 404
+  pages/         Home, crew, adventures, food (ledger and one page per entry), reviews, contact, privacy, 404
   scripts/       Scroll-linked motion (GSAP)
   styles/        Design system
 public/
