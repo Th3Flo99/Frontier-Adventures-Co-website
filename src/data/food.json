@@ -11,51 +11,75 @@
     "photos": [
       {
         "src": "photos/palo-brunch/interior.jpg",
-        "alt": "Inside Palo, a set table in a curved booth beneath paintings of Venice"
+        "alt": "Inside Palo, a set table in a curved booth beneath paintings of Venice",
+        "course": "The room",
+        "note": "Palo is the adults-only restaurant on Disney Cruise Line."
       },
       {
         "src": "photos/palo-brunch/mimosa.jpg",
-        "alt": "A mimosa in a flute by the window, with the sea outside"
+        "alt": "A mimosa in a flute by the window, with the sea outside",
+        "course": "Mimosa",
+        "note": "A complimentary mimosa to start."
       },
       {
         "src": "photos/palo-brunch/bread.jpg",
-        "alt": "A bread basket"
+        "alt": "A bread basket",
+        "course": "Bread basket",
+        "note": "The blue cheese focaccia was the favourite."
       },
       {
         "src": "photos/palo-brunch/antipasti.jpg",
-        "alt": "Antipasti platters"
+        "alt": "Antipasti platters",
+        "course": "Antipasti",
+        "note": "The seafood antipasti was not really our thing; we loved the meat and cheese."
       },
       {
         "src": "photos/palo-brunch/pizza.jpg",
-        "alt": "A pizza shared half and half, one half with sausage and the other with grapes and cheese"
+        "alt": "A pizza shared half and half, one half with sausage and the other with grapes and cheese",
+        "course": "Pizza",
+        "note": "All of them were fantastic."
       },
       {
         "src": "photos/palo-brunch/pizza-two.jpg",
-        "alt": "A pizza shared half and half, one half with sun-dried tomato and cheese and the other with tomato and basil"
+        "alt": "A pizza shared half and half, one half with sun-dried tomato and cheese and the other with tomato and basil",
+        "course": "Pizza",
+        "note": "Shared half and half."
       },
       {
         "src": "photos/palo-brunch/eggs-benedict.jpg",
-        "alt": "Eggs Benedict"
+        "alt": "Eggs Benedict",
+        "course": "Eggs Benedict",
+        "note": "Good, not special compared with the buffet."
       },
       {
         "src": "photos/palo-brunch/pancakes.jpg",
-        "alt": "Pancakes"
+        "alt": "Pancakes",
+        "course": "Pancakes",
+        "note": "Delicious."
       },
       {
         "src": "photos/palo-brunch/lasagna.jpg",
-        "alt": "Lasagna"
+        "alt": "Lasagna",
+        "course": "Lasagna",
+        "note": "The star of the show and the favourite dish.",
+        "star": true
       },
       {
         "src": "photos/palo-brunch/panna-cotta.jpg",
-        "alt": "Panna cotta with a chocolate butterfly"
+        "alt": "Panna cotta with a chocolate butterfly",
+        "course": "Panna cotta",
+        "note": "Beautifully presented."
       },
       {
         "src": "photos/palo-brunch/the-rose.jpg",
-        "alt": "A golden rose under a glass dome at The Rose"
+        "alt": "A golden rose under a glass dome at The Rose",
+        "course": "The Rose",
+        "note": "If you are early, or the table is not ready, have a drink at The Rose and the staff will come and get you."
       },
       {
         "src": "photos/palo-brunch/rose-menu.jpg",
-        "alt": "The menu cover at The Rose"
+        "alt": "The menu cover at The Rose",
+        "course": "The Rose"
       }
     ],
     "destination": null,
@@ -75,35 +99,48 @@
     "photos": [
       {
         "src": "photos/regal-view/entrance.jpg",
-        "alt": "The entrance of The Regal View, the name set above the doors"
+        "alt": "The entrance of The Regal View, the name set above the doors",
+        "course": "The entrance",
+        "note": "A perfect place for a break from the parks."
       },
       {
         "src": "photos/regal-view/cucumber-cocktail.jpg",
-        "alt": "A pale cocktail garnished with a ribbon of cucumber"
+        "alt": "A pale cocktail garnished with a ribbon of cucumber",
+        "course": "Cocktail",
+        "note": "The signature cocktails are unique and beautifully presented."
       },
       {
         "src": "photos/regal-view/cocktail.jpg",
-        "alt": "A golden cocktail with a straw and a colourful garnish"
+        "alt": "A golden cocktail with a straw and a colourful garnish",
+        "course": "Cocktail"
       },
       {
         "src": "photos/regal-view/plates.jpg",
-        "alt": "Plates of food on china marked The Regal View"
+        "alt": "Plates of food on china marked The Regal View",
+        "course": "The plates",
+        "note": "The food was delicious."
       },
       {
         "src": "photos/regal-view/lounge-door.jpg",
-        "alt": "A doorway into The Regal View Lounge, with a chandelier and the room beyond"
+        "alt": "A doorway into The Regal View Lounge, with a chandelier and the room beyond",
+        "course": "The lounge",
+        "note": "Beautiful interior and an elegant atmosphere."
       },
       {
         "src": "photos/regal-view/lounge.jpg",
-        "alt": "A seating corner in the lounge, with blue chairs, a chandelier and a framed painting"
+        "alt": "A seating corner in the lounge, with blue chairs, a chandelier and a framed painting",
+        "course": "The lounge"
       },
       {
         "src": "photos/regal-view/bar.jpg",
-        "alt": "The bar at The Regal View, with a chandelier, bottle shelves and a tiled mural"
+        "alt": "The bar at The Regal View, with a chandelier, bottle shelves and a tiled mural",
+        "course": "The bar"
       },
       {
         "src": "photos/regal-view/dining-room.jpg",
-        "alt": "The dining room at The Regal View, with arched windows looking out over the park"
+        "alt": "The dining room at The Regal View, with arched windows looking out over the park",
+        "course": "The dining room",
+        "note": "Definitely an experience worth repeating."
       }
     ],
     "destination": "disneyland-paris",

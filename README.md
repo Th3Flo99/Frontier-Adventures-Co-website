@@ -69,7 +69,7 @@ Put the official logo in `public/brand/` as `logo.svg`, `logo.png` or `logo.webp
 - `id` (unique), `name`, `location`, `type` (`snack` or `restaurant`), `trip`, `review`
 - `scores`: one 1 to 5 score per person
 - `image`: the hero photo, a path inside `public/`. Remote URLs are kept in the data but not displayed; the site only shows your own photographs.
-- `photos` (optional): a list of `{ "src", "alt" }`. `src` is a path inside `public/`. The food page shows `image`, or the first photo if there is no `image`, as the hero, then the remaining photos as a gallery. Give each photo an alt that describes what is actually in the frame.
+- `photos` (optional): a list of `{ "src", "alt" }`. `src` is a path inside `public/`. The food page shows them as one "course by course" reel, with `image` (or the first photo if there is no `image`) in front; a plate opens large in a viewer. Give each photo an alt that describes what is actually in the frame. Optional per photo: `course`, a short label such as the dish or the room; `note`, what the review says about that plate, taken from the review's own words (never written for the caption); `star: true` on the dish the review calls the favourite.
 - `destination`: the `id` of an entry in `destinations.json`, or `null`
 
 ### Reviews (`reviews.json`)

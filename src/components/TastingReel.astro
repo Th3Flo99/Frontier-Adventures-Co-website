@@ -1,0 +1,514 @@
+---
+// Course by course: every photograph of a food entry as a wide, swipeable reel, each plate
+// labelled and, where the review says something about it, captioned in the review's own words.
+// A plate opens in a full-screen viewer (a native <dialog>). Without JavaScript the reel still
+// scrolls sideways and each plate links to its large photograph.
+import LocalPhoto from './LocalPhoto.astro';
+import imageSizes from '../data/image-sizes.json';
+
+interface Plate {
+  src: string;
+  alt: string;
+  /** Short label: the dish or the room, as the review names it */
+  course?: string;
+  /** What the review says about it. Taken from the review, never written for the caption. */
+  note?: string;
+  /** The dish the review calls the favourite */
+  star?: boolean;
+}
+interface Props {
+  id: string;
+  /** Name of the restaurant or snack, for labels */
+  name: string;
+  plates: Plate[];
+  /** Link to the original post, shown as the closing card */
+  sourceUrl?: string;
+  /** e.g. "Instagram, 2 December 2026" */
+  sourceLabel?: string;
+}
+const { id, name, plates, sourceUrl, sourceLabel } = Astro.props;
+
+const sizes = imageSizes as Record<string, { width: number; height: number; variants: { src: string; width: number }[] }>;
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const cards = plates.map((plate) => {
+  const meta = sizes[plate.src];
+  return {
+    ...plate,
+    full: meta ? base + meta.variants[meta.variants.length - 1].src : base + plate.src,
+    srcset: meta?.variants.map((v) => `${base}${v.src} ${v.width}w`).join(', ') ?? '',
+  };
+});
+const total = cards.length;
+const plural = total === 1 ? 'plate' : 'plates';
+const platform = sourceLabel?.split(',')[0]?.trim();
+---
+<tasting-reel>
+  <div class="reel-head">
+    <p class="reel-title">
+      <span class="eyebrow no-rule">Course by course</span>
+      <span class="fell reel-count"><span class="display reel-total">{total}</span> {plural}, with notes from the review. <span class="reel-hint">Choose one to see it large.</span></span>
+    </p>
+    {total > 1 && (
+      <div class="reel-keys" data-keys hidden>
+        <button type="button" data-prev aria-label="Earlier plates" aria-controls={id} aria-disabled="true"><span aria-hidden="true">←</span></button>
+        <button type="button" data-next aria-label="Later plates" aria-controls={id}><span aria-hidden="true">→</span></button>
+      </div>
+    )}
+  </div>
+
+  <ol id={id} class="reel-track" data-track tabindex="0" aria-label={`Photographs from ${name}, in ${total} ${plural}`}>
+    {cards.map((card, index) => (
+      <li class="reel-card">
+        <figure>
+          <a
+            class="reel-shot"
+            href={card.full}
+            data-plate={index}
+            data-srcset={card.srcset}
+            data-course={card.course ?? ''}
+            data-note={card.note ?? ''}
+            aria-label={`Plate ${index + 1} of ${total}${card.course ? `, ${card.course}` : ''}: see it large`}
+          >
+            <LocalPhoto src={card.src} alt={card.alt} sizes="(min-width: 720px) 304px, 72vw" class="photo-grade" />
+            <span class="reel-open" aria-hidden="true"></span>
+          </a>
+          <figcaption class="reel-caption">
+            <p class="reel-line">
+              <span class="display reel-no">{index + 1}</span>
+              {card.course && <span class="reel-course">{card.course}</span>}
+              {card.star && <span class="reel-star"><span aria-hidden="true"></span>The favourite</span>}
+            </p>
+            {card.note && <p class="fell reel-note">{card.note}</p>}
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+    {sourceUrl && (
+      <li class="reel-card reel-end">
+        <div class="reel-end-card">
+          <p class="eyebrow no-rule">Where this comes from</p>
+          <p class="display reel-end-title">{platform ? `We posted this on ${platform} first.` : 'We posted this first.'}</p>
+          {sourceLabel && <p class="fell reel-end-note">{sourceLabel}</p>}
+          <a href={sourceUrl} class="link" target="_blank" rel="noopener">
+            See the post<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </li>
+    )}
+  </ol>
+  {total > 1 && <div class="reel-progress" aria-hidden="true"><span data-progress></span></div>}
+
+  <dialog class="reel-viewer" data-viewer aria-label={`Photographs from ${name}`}>
+    <div class="viewer-stage" data-stage>
+      <img data-view-img alt="" sizes="100vw" decoding="async" />
+    </div>
+    <div class="viewer-bar">
+      <div class="viewer-text" aria-live="polite" aria-atomic="true">
+        <p class="viewer-line">
+          <span class="display viewer-no" data-view-no></span>
+          <span class="reel-course" data-view-course></span>
+        </p>
+        <p class="fell viewer-note" data-view-note></p>
+      </div>
+      <div class="viewer-keys">
+        <button type="button" data-view-prev aria-label="Previous plate"><span aria-hidden="true">←</span></button>
+        <button type="button" data-view-next aria-label="Next plate"><span aria-hidden="true">→</span></button>
+        <button type="button" data-view-close aria-label="Close the viewer" class="viewer-close"><span aria-hidden="true">×</span></button>
+      </div>
+    </div>
+  </dialog>
+</tasting-reel>
+
+<style>
+  tasting-reel {
+    --card-w: clamp(14.5rem, 72vw, 19rem);
+    display: block;
+    min-width: 0;
+  }
+
+  /* ---------- Head: label, count and the two keys ---------- */
+  .reel-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+  }
+  .reel-title { display: grid; gap: 0.3rem; }
+  .reel-count { font-size: 1.08rem; line-height: 1.3; color: rgb(232 211 165 / 0.82); }
+  /* IM Fell's old-style figures misread at a glance (see DESIGN.md): the count is set in Besley */
+  .reel-total { font-style: normal; font-size: 0.95em; font-variant-numeric: lining-nums; color: var(--parchment-light); }
+  /* The viewer needs JavaScript: only promise it where it works */
+  :global(html:not(.js)) .reel-hint { display: none; }
+
+  .reel-keys { display: flex; gap: 0.5rem; flex: none; }
+  .reel-keys[hidden] { display: none; }
+  .reel-keys button,
+  .viewer-keys button {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgb(196 154 80 / 0.42);
+    color: var(--gold);
+    font-size: 1.1rem;
+    line-height: 1;
+    transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+  }
+  .reel-keys button::before,
+  .viewer-keys button::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid currentColor;
+    opacity: 0.28;
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .reel-keys button:hover:not([aria-disabled='true']),
+    .viewer-keys button:hover:not([aria-disabled='true']) {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--jungle-deep);
+    }
+  }
+  .reel-keys button:active:not([aria-disabled='true']),
+  .viewer-keys button:active:not([aria-disabled='true']) {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--jungle-deep);
+  }
+  /* aria-disabled, not disabled: the key keeps keyboard focus at either end */
+  .reel-keys button[aria-disabled='true'],
+  .viewer-keys button[aria-disabled='true'] { border-color: rgb(196 154 80 / 0.16); cursor: not-allowed; }
+  .reel-keys button[aria-disabled='true'] > span,
+  .viewer-keys button[aria-disabled='true'] > span { opacity: 0.35; }
+
+  /* ---------- The reel ---------- */
+  .reel-track {
+    /* Containing block for the visually hidden text inside the cards: without it that text is
+       laid out against the page and widens it by the length of the reel */
+    position: relative;
+    display: flex;
+    gap: clamp(0.85rem, 2vw, 1.25rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-block: 0.25rem 1.1rem;
+    border-top: 1px solid rgb(196 154 80 / 0.32);
+    padding-top: 1.1rem;
+    scrollbar-width: none;
+  }
+  .reel-track::-webkit-scrollbar { display: none; }
+  /* Without JavaScript there are no keys and no progress line: keep the scrollbar as the cue */
+  :global(html:not(.js)) .reel-track { scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+  :global(html:not(.js)) .reel-track::-webkit-scrollbar { display: block; height: 6px; }
+  :global(html:not(.js)) .reel-track::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  .reel-card { flex: 0 0 var(--card-w); min-width: 0; scroll-snap-align: start; }
+
+  .reel-shot {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--jungle-deep);
+    cursor: zoom-in;
+  }
+  .reel-shot :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Brass keyline inside the photograph, as on every framed photo of the site */
+  .reel-shot::after {
+    content: '';
+    position: absolute;
+    inset: 0.55rem;
+    border: 1px solid rgb(232 211 165 / 0.5);
+    pointer-events: none;
+    transition: inset 0.6s var(--ease-out), border-color 0.6s var(--ease-out);
+  }
+  /* Corner mark: four ticks that open up on hover, saying "this one enlarges" */
+  .reel-open {
+    position: absolute;
+    right: 1.1rem;
+    bottom: 1.1rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    background:
+      linear-gradient(var(--parchment-light), var(--parchment-light)) left top / 7px 1px no-repeat,
+      linear-gradient(var(--parchment-light), var(--parchment-light)) left top / 1px 7px no-repeat,
+      linear-gradient(var(--parchment-light), var(--parchment-light)) right top / 7px 1px no-repeat,
+      linear-gradient(var(--parchment-light), var(--parchment-light)) right top / 1px 7px no-repeat,
+      linear-gradient(var(--parchment-light), var(--parchment-light)) left bottom / 7px 1px no-repeat,
+      linear-gradient(var(--parchment-light), var(--parchment-light)) left bottom / 1px 7px no-repeat,
+      linear-gradient(var(--parchment-light), var(--parchment-light)) right bottom / 7px 1px no-repeat,
+      linear-gradient(var(--parchment-light), var(--parchment-light)) right bottom / 1px 7px no-repeat;
+    filter: drop-shadow(0 0 2px rgb(12 27 23 / 0.9));
+    opacity: 0.85;
+    transition: transform 0.5s var(--ease-out), opacity 0.3s;
+  }
+  @media (hover: hover) {
+    .reel-shot:hover::after { inset: 0.85rem; border-color: var(--gold-bright); }
+    .reel-shot:hover .reel-open { transform: scale(1.25); opacity: 1; }
+    .reel-shot:hover :global(img) { transform: scale(1.03); }
+  }
+
+  .reel-caption { padding-top: 0.85rem; }
+  .reel-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 0.7rem;
+  }
+  .reel-no {
+    min-width: 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--gold-bright);
+    font-variant-numeric: lining-nums;
+  }
+  .reel-course {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--parchment-light);
+  }
+  .reel-star {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid rgb(196 154 80 / 0.6);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+  .reel-star > span { width: 5px; height: 5px; background: currentColor; transform: rotate(45deg); }
+  .reel-note {
+    margin-top: 0.45rem;
+    font-size: 1.12rem;
+    line-height: 1.35;
+    color: rgb(232 211 165 / 0.9);
+    text-wrap: pretty;
+  }
+
+  /* Closing card: the original post */
+  .reel-end-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.8rem;
+    aspect-ratio: 3 / 4;
+    padding: 1.4rem;
+    border: 1px solid rgb(196 154 80 / 0.42);
+    background: var(--jungle-deep);
+  }
+  .reel-end-title { font-size: 1.55rem; line-height: 1.15; color: var(--parchment-light); }
+  .reel-end-note { font-size: 1.08rem; color: rgb(232 211 165 / 0.82); }
+  .reel-end-card .link { align-self: flex-start; min-height: 2.75rem; align-items: flex-end; }
+
+  /* Progress: a hairline with a brass run that follows the scroll */
+  .reel-progress {
+    position: relative;
+    height: 1px;
+    background: rgb(232 211 165 / 0.18);
+  }
+  :global(html:not(.js)) .reel-progress { display: none; }
+  .reel-progress > span {
+    position: absolute;
+    left: 0;
+    top: -1px;
+    height: 3px;
+    width: 100%;
+    background: var(--gold);
+    transform-origin: left center;
+    transform: scaleX(var(--seen, 0.1));
+    transition: transform 0.25s linear;
+  }
+
+  /* ---------- Viewer ---------- */
+  .reel-viewer {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(12 27 23 / 0.97);
+    color: var(--parchment);
+    overflow: hidden;
+  }
+  .reel-viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .reel-viewer::backdrop { background: rgb(12 27 23 / 0.9); }
+  .reel-viewer[open] { animation: viewer-in 0.35s var(--ease-out) both; }
+  @keyframes viewer-in { from { opacity: 0; } to { opacity: 1; } }
+
+  .viewer-stage {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding: clamp(0.75rem, 2.5vw, 2rem) clamp(0.75rem, 2.5vw, 2rem) 0.5rem;
+    cursor: zoom-out;
+    touch-action: pan-y;
+  }
+  .viewer-stage img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 0;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    outline: 1px solid rgb(196 154 80 / 0.45);
+    outline-offset: 5px;
+    cursor: default;
+  }
+  .viewer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    flex-wrap: wrap;
+    padding: 0.9rem clamp(1rem, 3vw, 2.5rem) max(1rem, env(safe-area-inset-bottom));
+    border-top: 1px solid rgb(196 154 80 / 0.3);
+  }
+  .viewer-text { flex: 1 1 16rem; min-width: 0; }
+  .viewer-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+  .viewer-no { font-size: 1rem; font-weight: 500; color: var(--gold-bright); font-variant-numeric: lining-nums; }
+  .viewer-note { margin-top: 0.3rem; font-size: 1.15rem; line-height: 1.35; color: rgb(232 211 165 / 0.9); max-width: 44rem; }
+  .viewer-note:empty { display: none; }
+  .viewer-keys { display: flex; gap: 0.5rem; flex: none; margin-left: auto; }
+  .viewer-close { margin-left: 0.75rem; font-size: 1.5rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reel-viewer[open] { animation: none; }
+    .reel-progress > span,
+    .reel-shot :global(img),
+    .reel-open { transition: none; }
+  }
+</style>
+
+<script>
+  class TastingReel extends HTMLElement {
+    cleanup?: () => void;
+    connectedCallback() {
+      const track = this.querySelector<HTMLElement>('[data-track]');
+      const viewer = this.querySelector<HTMLDialogElement>('[data-viewer]');
+      if (!track || !viewer || typeof viewer.showModal !== 'function') return;
+      const plates = Array.from(this.querySelectorAll<HTMLAnchorElement>('[data-plate]'));
+      const keys = this.querySelector<HTMLElement>('[data-keys]');
+      const previous = this.querySelector<HTMLButtonElement>('[data-prev]');
+      const next = this.querySelector<HTMLButtonElement>('[data-next]');
+      const progress = this.querySelector<HTMLElement>('[data-progress]');
+      const image = viewer.querySelector<HTMLImageElement>('[data-view-img]')!;
+      const stage = viewer.querySelector<HTMLElement>('[data-stage]')!;
+      const viewNo = viewer.querySelector<HTMLElement>('[data-view-no]')!;
+      const viewCourse = viewer.querySelector<HTMLElement>('[data-view-course]')!;
+      const viewNote = viewer.querySelector<HTMLElement>('[data-view-note]')!;
+      const viewPrev = viewer.querySelector<HTMLButtonElement>('[data-view-prev]')!;
+      const viewNext = viewer.querySelector<HTMLButtonElement>('[data-view-next]')!;
+      const viewClose = viewer.querySelector<HTMLButtonElement>('[data-view-close]')!;
+      const events = new AbortController();
+      const { signal } = events;
+      const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // ----- The reel: two keys and a progress line -----
+      const measure = () => {
+        const room = track.scrollWidth - track.clientWidth;
+        const at = track.scrollLeft;
+        previous?.setAttribute('aria-disabled', String(at <= 2));
+        next?.setAttribute('aria-disabled', String(at >= room - 2));
+        // The brass run is as long as the share of the reel seen so far
+        const seen = track.scrollWidth ? (at + track.clientWidth) / track.scrollWidth : 1;
+        progress?.style.setProperty('--seen', String(Math.min(1, seen)));
+        if (keys) keys.hidden = room <= 2;
+      };
+      const page = (direction: number) => {
+        track.scrollBy({ left: direction * track.clientWidth * 0.8, behavior: calm() ? 'auto' : 'smooth' });
+      };
+      previous?.addEventListener('click', () => { if (previous.getAttribute('aria-disabled') !== 'true') page(-1); }, { signal });
+      next?.addEventListener('click', () => { if (next.getAttribute('aria-disabled') !== 'true') page(1); }, { signal });
+      track.addEventListener('scroll', measure, { signal, passive: true });
+      const resize = new ResizeObserver(measure);
+      resize.observe(track);
+      measure();
+
+      // ----- The viewer -----
+      let index = 0;
+      const show = (position: number) => {
+        index = Math.max(0, Math.min(plates.length - 1, position));
+        const plate = plates[index];
+        const thumb = plate.querySelector('img');
+        image.srcset = plate.dataset.srcset ?? '';
+        image.src = plate.href;
+        image.alt = thumb?.alt ?? '';
+        viewNo.textContent = `${index + 1} of ${plates.length}`;
+        viewCourse.textContent = plate.dataset.course ?? '';
+        viewNote.textContent = plate.dataset.note ?? '';
+        viewPrev.setAttribute('aria-disabled', String(index === 0));
+        viewNext.setAttribute('aria-disabled', String(index === plates.length - 1));
+      };
+      plates.forEach((plate, n) => plate.addEventListener('click', (event) => {
+        // A modified click still opens the photograph itself in a new tab
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        show(n);
+        viewer.showModal();
+        viewClose.focus();
+      }, { signal }));
+      viewPrev.addEventListener('click', () => show(index - 1), { signal });
+      viewNext.addEventListener('click', () => show(index + 1), { signal });
+      viewClose.addEventListener('click', () => viewer.close(), { signal });
+      // A click beside the photograph closes; a click on it does not
+      stage.addEventListener('click', (event) => { if (event.target === stage) viewer.close(); }, { signal });
+      viewer.addEventListener('keydown', (event) => {
+        const targets: Record<string, number> = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: plates.length - 1 };
+        if (event.key in targets) {
+          event.preventDefault();
+          show(targets[event.key]);
+        }
+      }, { signal });
+      // Swipe sideways on a touch screen
+      let startX = 0;
+      let startY = 0;
+      stage.addEventListener('touchstart', (event) => {
+        startX = event.changedTouches[0].clientX;
+        startY = event.changedTouches[0].clientY;
+      }, { signal, passive: true });
+      stage.addEventListener('touchend', (event) => {
+        const dx = event.changedTouches[0].clientX - startX;
+        const dy = event.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) show(index + (dx < 0 ? 1 : -1));
+      }, { signal, passive: true });
+      // Back on the page: the reel has moved to the plate that was last looked at, and focus is on it
+      viewer.addEventListener('close', () => {
+        const plate = plates[index];
+        const card = plate.closest<HTMLElement>('.reel-card');
+        if (card) track.scrollTo({ left: track.scrollLeft + card.getBoundingClientRect().left - track.getBoundingClientRect().left, behavior: 'auto' });
+        plate.focus({ preventScroll: true });
+        image.removeAttribute('srcset');
+        image.removeAttribute('src');
+      }, { signal });
+
+      this.cleanup = () => {
+        events.abort();
+        resize.disconnect();
+        if (viewer.open) viewer.close();
+      };
+    }
+    disconnectedCallback() { this.cleanup?.(); }
+  }
+  if (!customElements.get('tasting-reel')) customElements.define('tasting-reel', TastingReel);
+</script>

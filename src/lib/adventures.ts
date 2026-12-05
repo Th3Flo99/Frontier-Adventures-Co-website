@@ -150,10 +150,12 @@ export interface FoodItem {
   /** Hero photo, a path inside public/ (remote images are never shown) */
   image?: string;
   /**
-   * Plates for this entry. The food page shows `image` (or the first photo) as the hero
-   * and the rest as a gallery. Each alt should describe what is actually in the frame.
+   * Plates for this entry, shown on the food page as one reel with `image` (or the first
+   * photo) in front. Each alt should describe what is actually in the frame. `course` is a
+   * short label (the dish or the room), `note` what the review says about it, in the review's
+   * own words, and `star` marks the dish the review calls the favourite.
    */
-  photos?: { src: string; alt: string }[];
+  photos?: { src: string; alt: string; course?: string; note?: string; star?: boolean }[];
   destination?: string | null;
   /** Link to the original post. Shown on the food page only. */
   url?: string;
