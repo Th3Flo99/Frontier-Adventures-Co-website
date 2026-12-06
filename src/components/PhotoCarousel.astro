@@ -3,8 +3,7 @@ import LocalPhoto from './LocalPhoto.astro';
 interface Props {
   id: string;
   label: string;
-  /** caption: an optional short line shown under that photo, inside its slide */
-  photos: { src: string; alt: string; caption?: string }[];
+  photos: { src: string; alt: string }[];
   portrait?: boolean;
   /** How wide a slide is drawn, so phones pick a file that fits instead of the largest. */
   sizes?: string;
@@ -37,7 +36,6 @@ const withDots = photos.length <= 6;
             <LocalPhoto src={photo.src} alt={photo.alt} sizes={sizes} />
           )}
         </div>
-        {photo.caption && <p class="photo-caption">{photo.caption}</p>}
       </div>
     ))}
   </div>
@@ -94,17 +92,6 @@ const withDots = photos.length <= 6;
   .photo-slide { display: flex; flex-direction: column; flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
   .photo-shot { aspect-ratio: 16 / 9; }
   .photo-shot :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; }
-  /* Short line under the photo, inside the slide, so it travels with its picture (and reads the
-     same without JavaScript). The track is always dark, so the colour is fixed. */
-  .photo-caption {
-    padding: 0.7rem 0.9rem 0.8rem;
-    border-top: 1px solid rgb(196 154 80 / 0.28);
-    font-family: 'IM Fell English', Georgia, serif;
-    font-style: italic;
-    font-size: 1rem;
-    line-height: 1.3;
-    color: rgb(232 211 165 / 0.88);
-  }
   /* Portrait sets (the group page) are phone photos in 3:4: match that shape and fill the
      slide, so there are no dark bars. Mixed sets keep "contain" so nothing gets cropped. */
   .portrait .photo-shot { aspect-ratio: 3 / 4; }

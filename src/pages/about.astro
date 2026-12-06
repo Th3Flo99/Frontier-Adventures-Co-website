@@ -53,44 +53,6 @@ const alts: Record<string, string> = {
   'photos/thibeau/cinderella.jpg': 'Tibeau arm in arm with Cinderella in her blue gown in front of a painted floral backdrop',
 };
 
-// A short line under each photo in a crew member's set, shortened from what the alt text
-// describes: nothing in it that is not in the picture. A photo without a line shows none.
-const shortCaptions: Record<string, string> = {
-  'photos/florian/bus.jpg': 'On the bus, in a patterned shirt.',
-  'photos/florian/throne.jpg': 'A throne-like chair and red curtains.',
-  'photos/florian/sitting.jpg': 'A stone bollard in a quiet square.',
-  'photos/florian/churro.jpg': 'A churro, with a rollercoaster behind.',
-  'photos/florian/window.jpg': 'A table by the window, the sea outside.',
-  'photos/florian/harbour.jpg': 'Wine, cheese, a bay and mountains.',
-  'photos/florian/captain.jpg': 'A handshake with Captain Mickey.',
-  'photos/florian/wheel.jpg': 'At the ship’s wheel.',
-  'photos/florian/terrace.jpg': 'A jug of something red, with orange slices.',
-  'photos/florian/stitch.jpg': 'A high five from Stitch.',
-  'photos/florian/birthday.jpg': 'Mickey, and a birthday badge.',
-  'photos/florian/castle.jpg': 'A pink castle over his shoulder.',
-  'photos/megan/food.jpg': 'Knife and fork up, two full plates.',
-  'photos/megan/pretzel.jpg': 'A Mickey pretzel, seconds from gone.',
-  'photos/megan/green-drink.jpg': 'Something green, by the lake.',
-  'photos/megan/deck.jpg': 'A green drink on a sunny deck.',
-  'photos/megan/stitch.jpg': 'A high five from Stitch.',
-  'photos/megan/towel.jpg': 'A towel animal wearing sunglasses.',
-  'photos/megan/belle.jpg': 'Posing with Belle.',
-  'photos/elias/pooh.jpg': 'A bench in a garden.',
-  'photos/elias/ride.jpg': 'A ride seat shaped like a shell.',
-  'photos/elias/rocks.jpg': 'Red rocks and cacti.',
-  'photos/elias/rain.jpg': 'A rain jacket on a rainy plaza.',
-  'photos/elias/castle-night.jpg': 'A castle lit in purple.',
-  'photos/elias/deck.jpg': 'A selfie on deck, open sea behind.',
-  'photos/elias/anchor.jpg': 'An anchor marked DCL.',
-  'photos/thibeau/balcony.jpg': 'A drink on a balcony, the sea behind.',
-  'photos/thibeau/railing.jpg': 'At the railing, glass in hand.',
-  'photos/thibeau/plaza.jpg': 'A thumbs up outside Plaza La Fiesta.',
-  'photos/thibeau/epcot.jpg': 'Spaceship Earth in the distance.',
-  'photos/thibeau/rocket.jpg': 'Rocket and Groot, in bronze.',
-  'photos/thibeau/cocktail.jpg': 'A cocktail and a coastline.',
-  'photos/thibeau/cinderella.jpg': 'Arm in arm with Cinderella.',
-};
-
 // Plate captions: they only describe the photograph, with a straight face.
 const captions: Record<string, string> = {
   florian: 'The planner, in {count} exposures.',
@@ -133,7 +95,7 @@ const crew = group.map((person, i) => {
     plate: roman[i] ?? String(i + 1),
     variant: variants[i % variants.length],
     caption: (captions[slug] ?? `${first}.`).replace('{count}', inWords(sources.length)),
-    pictures: sources.map((src) => ({ src, alt: alts[src] ?? `Photograph of ${first}`, caption: shortCaptions[src] })),
+    pictures: sources.map((src) => ({ src, alt: alts[src] ?? `Photograph of ${first}` })),
     notes: [
       ...((person as { notes?: { label: string; value: string }[] }).notes ?? []),
       ...noteFields.map((field) => ({
