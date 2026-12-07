@@ -540,6 +540,31 @@ const scoreText = (e: Entry) => (e.kind === 'food' ? e.score.toFixed(1) : String
   .toc-foot { margin-top: 0.85rem; }
   .toc-foot .link { min-height: 2.75rem; align-items: center; }
 
+  /* Phones: keep the contents, and leave room for the chart heading under them. */
+  @media (max-width: 719px) {
+    .archive-head {
+      padding-top: calc(var(--header-h) + 1rem);
+      padding-bottom: 0.75rem;
+    }
+    .head-title { margin-top: 0.5rem; font-size: clamp(2.15rem, 9vw, 2.7rem); }
+    .head-rule { margin-top: 0.85rem; }
+    .head-grid { gap: 1.1rem; margin-top: 0.85rem; }
+    .head-tally { margin-top: 0.75rem; }
+    .toc-list { margin-top: 0.45rem; }
+    .toc-link {
+      grid-template-columns: 2.1rem minmax(0, 1fr) auto;
+      column-gap: 0.55rem;
+      min-height: 2.75rem;
+    }
+    .toc-name { font-size: 1.2rem; }
+    .toc-count { grid-column: auto; text-align: right; font-size: 0.95rem; }
+    .toc-foot { margin-top: 0.35rem; }
+    .archive-head + :global(.expedition) { padding-top: 0.5rem; }
+    .archive-head + :global(.expedition) :global(.chapter-title) {
+      margin-top: 0.3rem;
+      font-size: clamp(2rem, 8.2vw, 2.45rem);
+    }
+  }
   @media (min-width: 560px) {
     .toc-link { grid-template-columns: 2.8rem auto 1fr auto; column-gap: 0.9rem; }
     /* Dotted leader, as in a printed table of contents */
