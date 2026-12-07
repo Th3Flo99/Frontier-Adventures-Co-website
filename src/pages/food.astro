@@ -542,14 +542,48 @@ const strike = 'M2.4 18.6 36.6 5.6';
     color: var(--parchment-light);
   }
 
-  /* Small screens read top to bottom: dish, place, verdict, then the numbers */
+  /* Small screens: the score sits beside the dish name, then the plate, the words and the tally. */
   .fare-meta { order: 1; }
   .fare-name { order: 2; }
-  .fare-place { order: 3; }
-  .fare-photos { order: 4; }
-  .fare-review { order: 5; }
-  .fare-avg { order: 6; }
+  .fare-avg { order: 3; }
+  .fare-place { order: 4; }
+  .fare-photos { order: 5; }
+  .fare-review { order: 6; }
   .tally { order: 7; }
+
+  @media (max-width: 719px) {
+    .fare {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 0.75rem;
+    }
+    .fare-meta,
+    .fare-place,
+    .fare-photos,
+    .fare-review,
+    .tally { grid-column: 1 / -1; }
+    .fare-name {
+      grid-column: 1;
+      align-self: end;
+      margin-top: 0.65rem;
+      padding-right: 0.35rem;
+    }
+    .fare-avg {
+      grid-column: 2;
+      position: relative;
+      align-self: end;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+      gap: 0.1rem;
+      margin-top: 0.65rem;
+    }
+    .fare-avg::before { content: none; }
+    .fare-avg-num { font-size: 2.6rem; }
+    .fare-avg-of { font-size: 0.95rem; }
+    .fare-avg-label { display: none; }
+    .fare-place { margin-top: 0.45rem; }
+  }
 
   /* From tablet up: numeral in the gutter, dish and average joined by a leader, scores to the right */
   @media (min-width: 720px) {
