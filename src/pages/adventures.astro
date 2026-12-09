@@ -100,13 +100,19 @@ const onFile = [
   `${count(destinations.length, 'destination')} on the chart`,
 ].filter(Boolean).join(', ');
 const scoreText = (e: Entry) => (e.kind === 'food' ? e.score.toFixed(1) : String(e.score));
+
+// The search snippet names the parks and cruises actually on the chart, in chart order.
+const chartParks = destinations.filter((d) => d.kind === 'park').map((d) => d.name);
+const chartCruises = destinations.filter((d) => d.kind === 'cruise').map((d) => d.name);
+const cruiseList = new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunction' }).format(chartCruises);
+const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
+  ? `Our adventure archive and expedition map: ${chartParks.join(', ')} and our ${cruiseList} cruises.`
+  : 'The Frontier Adventurers archive: the expedition map, our theme park reviews and the cruises we have sailed.';
 ---
 
 <Layout
-  title="Adventures · Frontier Adventurers"
-  description={food.length > 0
-    ? 'The Frontier Adventurers archive: the expedition map, theme park reviews, the cruises we have sailed and every food find, scored out of five.'
-    : 'The Frontier Adventurers archive: the expedition map, our theme park reviews and the cruises we have sailed.'}
+  title="Adventures: Theme Parks & Disney Cruises · Frontier Adventurers"
+  description={archiveDescription}
 >
   <!-- Title page and contents -->
   <section class="archive-head surface-deep grain lantern" aria-labelledby="archive-title">

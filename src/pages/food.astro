@@ -65,16 +65,27 @@ const filters = [
   { id: 'restaurant', label: 'Restaurants', total: count('restaurant') },
 ];
 
+// "on" a cruise line, "at" anywhere else. The snippet names only the entries in the ledger.
+const ledgerList = new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunction' }).format(
+  items.map((item) => (item.location ? `${item.name} ${/cruise/i.test(item.location) ? 'on' : 'at'} ${item.location}` : item.name)),
+);
+const foodDescription = empty
+  ? 'The Frontier Adventurers food ledger: every snack and restaurant we try on our trips, scored from 1 to 5 by whoever tasted it. No entries yet.'
+  : `Our food ledger: ${ledgerList}, ${scoredBy}.`;
+// Title names these two restaurants. With any other set of entries it stays general, so it does not keep naming plates that are no longer the whole ledger.
+const namesTheseTwo = items.length === 2 && items.some((item) => item.id === 'palo-brunch') && items.some((item) => item.id === 'regal-view');
+const foodTitle = namesTheseTwo
+  ? 'Food & Snacks: Palo Brunch and The Regal View · Frontier Adventurers'
+  : 'Food & Snacks · Frontier Adventurers';
+
 // Tally marks, drawn slightly unevenly like a pencil in a ledger: four strokes and a strike for five.
 const strokes = ['M7.2 3.6 6.5 20.6', 'M14.9 3 15.5 21', 'M22.7 3.9 23.4 20.4', 'M31.2 3.2 30.6 21.1'];
 const strike = 'M2.4 18.6 36.6 5.6';
 ---
 
 <Layout
-  title="Food & Snacks · Frontier Adventurers"
-  description={empty
-    ? 'The Frontier Adventurers food ledger: every snack and restaurant we try on our trips, scored from 1 to 5 by whoever tasted it. No entries yet.'
-    : `Everything the Frontier Adventurers crew has eaten on our trips, ${scoredBy}.`}
+  title={foodTitle}
+  description={foodDescription}
 >
   <section class="fare-head surface-deep grain lantern" aria-labelledby="food-title">
     <div class="shell fare-head-grid">

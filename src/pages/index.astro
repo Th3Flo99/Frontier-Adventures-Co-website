@@ -10,7 +10,7 @@ import { href } from '../lib/paths';
 ---
 
 <Layout
-  title="Frontier Adventurers · The World Is Our Next Adventure"
+  title="Frontier Adventurers · Theme Parks & Disney Cruises from Belgium"
   description="Five Belgian friends. Endless adventures. Theme parks, Disney cruises, food reviews and honest travel stories from the Frontier Adventurers crew."
 >
   <!-- Hero. Photo on top with the text below by default; on wide landscape viewports (the
@@ -18,12 +18,14 @@ import { href } from '../lib/paths';
        on the left, so the headline never covers the crew. -->
   <section class="hero grain" aria-labelledby="hero-title">
     <div class="hero-photo" data-parallax-root>
-      <!-- "sizes" follows the cropped (object-cover) width, which is wider than the box itself -->
+      <!-- Slot width is the width the photograph is drawn at. A phone is full-bleed, capped
+           at 360px so a 3× screen still requests the 1100px file: the old 90vh / 115vw slot
+           was wider than the photo, so phones fetched the 1500px file. -->
       <LocalPhoto
         priority
         src="group-photo.jpg"
         alt="The five of us standing arm in arm in front of Cinderella Castle at Walt Disney World"
-        sizes="(min-width: 1024px) and (min-aspect-ratio: 5/4) max(150vh, 78vw, 1100px), (max-aspect-ratio: 3/4) 90vh, 115vw"
+        sizes="(min-width: 1200px) and (min-aspect-ratio: 5/4) 70vw, (min-width: 1024px) and (min-aspect-ratio: 5/4) 66vw, (orientation: landscape) and (max-height: 500px) and (max-width: 1023.98px) 56vw, (max-width: 480px) 360px, 100vw"
         class="hero-img"
         data-parallax="6"
       />

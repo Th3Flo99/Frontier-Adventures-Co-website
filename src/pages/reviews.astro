@@ -63,19 +63,25 @@ const entries = (reviews as unknown as Review[]).map((r, i) => {
 const numberWords = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 const entryCount = `${numberWords[entries.length] ?? entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`;
 
-// The intro and the search snippet describe only what is in the data: the platforms the reviews
-// were published on and, while there is a single entry, the place it is about.
+// The intro names the platforms the reviews were published on. The search title and snippet
+// name the single review on file (place, date, score and verdict all come from that entry).
+// With more than one review they stay general, so the snippet does not keep describing only this stay.
 const platforms = [...new Set(entries.map((r) => r.platform))];
 const platformNames = new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunction' }).format(platforms);
 const publishedOn = platforms.length ? `, first published on ${platformNames} and` : ',';
 const soFar = entries.length === 1 ? `${entryCount} so far: ${entries[0].head}.` : `${entryCount} so far.`;
+const sole = entries.length === 1 ? entries[0] : null;
+const reviewTitle = sole ? `${sole.head} Review · Frontier Adventurers` : 'Reviews · Frontier Adventurers';
+const reviewDescription = sole
+  ? `Florian’s review of ${sole.head}${sole.place ? ` at ${sole.place.name}` : ''}, first published on ${sole.platform} (${sole.date.label}), rated ${sole.rating}/5${sole.deck ? `: ${sole.deck}` : ''}.`
+  : `Florian’s reviews${publishedOn} kept in full in the Frontier Adventurers expedition journal. ${soFar}`;
 
 const star = 'M12 2.4l2.95 6.2 6.75.9-4.95 4.7 1.25 6.75L12 17.7l-6 3.25 1.25-6.75L2.3 9.5l6.75-.9z';
 ---
 
 <Layout
-  title="Reviews · Frontier Adventurers"
-  description={`Florian’s reviews${publishedOn} kept in full in the Frontier Adventurers expedition journal. ${soFar}`}
+  title={reviewTitle}
+  description={reviewDescription}
 >
   <section class="journal-head surface-deep grain lantern" aria-labelledby="reviews-title">
     <div class="shell journal-head-grid">
