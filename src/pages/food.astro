@@ -87,7 +87,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
   title={foodTitle}
   description={foodDescription}
 >
-  <section class="fare-head surface-deep grain lantern" aria-labelledby="food-title">
+  <section class:list={['fare-head', 'surface-deep', 'grain', 'lantern', { 'is-empty': empty }]} aria-labelledby="food-title">
     <div class="shell fare-head-grid">
       <div class="fare-title-block">
         <p class="eyebrow reveal">Bill of fare · Megan’s domain</p>
@@ -101,34 +101,18 @@ const strike = 'M2.4 18.6 36.6 5.6';
         </p>
       </div>
 
+      {empty && (
       <div class="fare-intro">
-        {empty ? (
-          <div class="legend reveal" style="--reveal-delay: 240ms">
-            <p class="eyebrow no-rule">Meanwhile</p>
-            <p class="fell legend-note">The rest of the journal is open.</p>
-            <p class="ledger-close-links">
-              <a href={href('reviews')} class="link">Read the reviews <span class="arrow" aria-hidden="true">→</span></a>
-              <a href={href('adventures')} class="link">See the adventures <span class="arrow" aria-hidden="true">→</span></a>
-            </p>
-          </div>
-        ) : (
         <div class="legend reveal" style="--reveal-delay: 240ms">
-          <p class="eyebrow no-rule">How to read the ledger</p>
-          <p class="fell legend-note">One pencil stroke per point, and a strike through the lot for a five. The large numeral is the crew average, taken from the scores listed under it.</p>
-          <ol class="legend-key" aria-hidden="true">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <li>
-                <svg class="tally-marks" viewBox="0 0 39 24" width="39" height="24" focusable="false">
-                  {strokes.map((d, i) => <path d={d} class={i < Math.min(n, 4) ? 'on' : 'off'} />)}
-                  {n >= 5 && <path d={strike} class="on" />}
-                </svg>
-                <span class="display">{n}</span>
-              </li>
-            ))}
-          </ol>
+          <p class="eyebrow no-rule">Meanwhile</p>
+          <p class="fell legend-note">The rest of the journal is open.</p>
+          <p class="ledger-close-links">
+            <a href={href('reviews')} class="link">Read the reviews <span class="arrow" aria-hidden="true">→</span></a>
+            <a href={href('adventures')} class="link">See the adventures <span class="arrow" aria-hidden="true">→</span></a>
+          </p>
         </div>
-        )}
       </div>
+      )}
     </div>
   </section>
 
@@ -152,6 +136,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
         </div>
         <p id="food-status" class="ledger-status fell" aria-live="polite">Showing {items.length} of {items.length} items.</p>
       </div>
+      <p class="ledger-key fell">One pencil stroke per point, and a strike through the lot for a five.</p>
 
       <div id="food-grid" class="fare-list">
         {items.map((item) => (
@@ -251,6 +236,16 @@ const strike = 'M2.4 18.6 36.6 5.6';
     padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem));
     padding-bottom: clamp(3rem, 7vw, 5.5rem);
   }
+  /* With entries on the page, the title steps aside so the first plate reaches the opening. */
+  .fare-head:not(.is-empty) {
+    padding-top: calc(var(--header-h) + clamp(1.15rem, 2.5vw, 2rem));
+    padding-bottom: 1rem;
+  }
+  .fare-head:not(.is-empty) .page-title {
+    margin-top: 0.75rem;
+    font-size: clamp(2.6rem, 1.3rem + 4vw, 4.75rem);
+  }
+  .fare-head:not(.is-empty) .fare-lede { margin-top: 1rem; }
   .fare-head-grid { display: grid; gap: 2.25rem; }
   .fare-lede { max-width: 35rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
 
@@ -265,24 +260,15 @@ const strike = 'M2.4 18.6 36.6 5.6';
     line-height: 1.45;
     color: rgb(232 211 165 / 0.86);
   }
-  .legend-key {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem clamp(0.9rem, 4vw, 1.5rem);
-    margin-top: 1.1rem;
-    color: var(--gold);
-  }
-  .legend-key li { display: grid; justify-items: center; gap: 0.1rem; }
-  .legend-key .display { font-size: 0.85rem; font-weight: 500; color: rgb(232 211 165 / 0.8); }
 
   @media (min-width: 1024px) {
-    .legend-key { column-gap: 1.25rem; }
     .fare-head-grid {
       grid-template-columns: repeat(12, minmax(0, 1fr));
       column-gap: 2rem;
       align-items: end;
     }
     .fare-title-block { grid-column: 1 / span 7; }
+    .fare-head:not(.is-empty) .fare-title-block { grid-column: 1 / span 9; }
     .fare-intro { grid-column: 9 / span 4; padding-bottom: 0.5rem; }
   }
 
@@ -298,9 +284,17 @@ const strike = 'M2.4 18.6 36.6 5.6';
 
   /* ---------- Ledger ---------- */
   .ledger {
-    padding-top: clamp(2rem, 4vw, 3rem);
+    padding-top: 1rem;
     padding-bottom: clamp(4.5rem, 10vw, 8rem);
   }
+  .ledger-key {
+    margin-top: 0.85rem;
+    max-width: 40rem;
+    font-size: 1.05rem;
+    line-height: 1.45;
+    color: rgb(232 211 165 / 0.82);
+  }
+  :global(html:not(.js)) .ledger-key { margin-top: 0; }
 
   /* Filter and sort bar: ruled like the head of a ledger page */
   :global(html:not(.js)) .ledger-bar { display: none; }
@@ -402,8 +396,9 @@ const strike = 'M2.4 18.6 36.6 5.6';
   /* ---------- Entries ---------- */
   .fare-list {
     counter-reset: fare;
-    margin-top: clamp(1rem, 3vw, 2rem);
+    margin-top: 1rem;
   }
+  .fare:first-child { padding-top: 1.25rem; }
   .fare {
     counter-increment: fare;
     display: grid;
@@ -558,14 +553,48 @@ const strike = 'M2.4 18.6 36.6 5.6';
     color: var(--parchment-light);
   }
 
-  /* Small screens read top to bottom: dish, place, verdict, then the numbers */
+  /* Small screens: the score sits beside the dish name, then the plate, the words and the tally. */
   .fare-meta { order: 1; }
   .fare-name { order: 2; }
-  .fare-place { order: 3; }
-  .fare-photos { order: 4; }
-  .fare-review { order: 5; }
-  .fare-avg { order: 6; }
+  .fare-avg { order: 3; }
+  .fare-place { order: 4; }
+  .fare-photos { order: 5; }
+  .fare-review { order: 6; }
   .tally { order: 7; }
+
+  @media (max-width: 719px) {
+    .fare {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 0.75rem;
+    }
+    .fare-meta,
+    .fare-place,
+    .fare-photos,
+    .fare-review,
+    .tally { grid-column: 1 / -1; }
+    .fare-name {
+      grid-column: 1;
+      align-self: end;
+      margin-top: 0.65rem;
+      padding-right: 0.35rem;
+    }
+    .fare-avg {
+      grid-column: 2;
+      position: relative;
+      align-self: end;
+      flex-direction: column;
+      align-items: flex-end;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+      gap: 0.1rem;
+      margin-top: 0.65rem;
+    }
+    .fare-avg::before { content: none; }
+    .fare-avg-num { font-size: 2.6rem; }
+    .fare-avg-of { font-size: 0.95rem; }
+    .fare-avg-label { display: none; }
+    .fare-place { margin-top: 0.45rem; }
+  }
 
   /* From tablet up: numeral in the gutter, dish and average joined by a leader, scores to the right */
   @media (min-width: 720px) {
