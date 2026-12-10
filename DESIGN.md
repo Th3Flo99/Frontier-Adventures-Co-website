@@ -41,14 +41,16 @@ Rules:
 | `.chapter-title` | size only | h2 of a section (use with `.display`). Caps around 3.75rem |
 | `.section-head` | layout | Section opener. Variants: `-stack` (title then lede), `-split` (two columns), `-aside` (title + ruled aside) |
 
-Do not add other fonts. Do not use all-caps Besley (the Logo wordmark uses Instrument Sans for the small caps line). Do not set long paragraphs in `.fell`.
+Do not add other fonts. Do not use all-caps Besley. Do not set long paragraphs in `.fell`.
+
+Logo stand-in (until `public/brand/logo.*` exists): Instrument Sans caps for "Frontier", Besley for "Adventurers" — never all-caps Besley.
 
 IM Fell English has old-style figures: a `1` reads like a small capital I and a `5` drops below the baseline. Set scores and other numbers that must be read at a glance in Besley, or spell them out ("One entry", "out of five").
 
 ## Ready-made classes (see `src/styles/global.css`)
 
-- Layout: `.shell` (page container with side padding), `.section` (vertical rhythm).
-- Surfaces: `.surface-jungle`, `.surface-deep`, `.surface-paper`, `.surface-midnight`, `.surface-mahogany`. Add `.grain` for the paper/film grain. `.lantern` adds one soft warm light pool.
+- Layout: `.shell` (page container with side padding), `.section` (vertical rhythm), `.section-head` / `.section-head-stack` / `.section-head-split` / `.section-head-aside` (section openers).
+- Surfaces: `.surface-jungle`, `.surface-deep`, `.surface-paper`, `.surface-midnight`, `.surface-mahogany`. Add `.grain` for the paper/film grain. `.lantern` adds one soft warm light pool. Header stays solid — no glass or `backdrop-filter`.
 - Buttons: `.btn .btn-brass` (primary), `.btn .btn-ghost` (secondary on dark), `.btn .btn-ink` (on paper). Put `<span class="arrow" aria-hidden="true">→</span>` inside for the moving arrow.
 - Text link: `.link` (works on dark and on paper).
 - Ornaments: `.ornament` (diamond between hairlines: `<div class="ornament" aria-hidden="true"><span></span></div>`), `.rule-double`, `.stamp` (do not put `.stamp` and `.reveal` on the same element: both set `transform`).
@@ -98,4 +100,4 @@ Friendly, curious, a bit dry. We are five friends, not a travel agency. Write "w
 - `src/lib/paths.ts`: `href('about')` builds links that respect the deploy base path. Always use it for internal links.
 - Scoped class names: do not reuse Tailwind utility names (`contents`, `container`, `hidden`, `block`, `grid`, `table`) as component class names. Tailwind's utility of the same name wins and silently changes the layout.
 - Anchor targets: `html` already has `scroll-padding-top` for the fixed header. Give a target at most a small `scroll-margin-top` (1.5rem); a full header height on top of it lands too low.
-- `src/components/Logo.astro`: the logo slot. Put the official file in `public/brand/` (see the comment in that file).
+- `src/components/Logo.astro`: the logo slot. Put the official file in `public/brand/` (see the comment in that file). Until then the wordmark is Instrument Sans caps ("Frontier") over Besley ("Adventurers").
