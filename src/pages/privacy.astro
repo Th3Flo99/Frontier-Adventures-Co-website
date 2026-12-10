@@ -140,9 +140,10 @@ const tally = [
     overflow: hidden;
   }
   .fine-head-inner { position: relative; }
-  .fine-title { font-size: clamp(2.5rem, 1.2rem + 6vw, 5.8rem); }
+  /* Stay within the global page-title cap (~4.75rem); the long title needs no extra scale */
+  .fine-title { font-size: clamp(2.4rem, 1.3rem + 4vw, 4.75rem); }
   @media (orientation: landscape) and (max-height: 500px) {
-    .fine-title { font-size: clamp(2.4rem, 13vh, 3.4rem); }
+    .fine-title { font-size: clamp(2.2rem, 12vh, 3rem); }
   }
   .fine-lede { max-width: 36rem; }
 

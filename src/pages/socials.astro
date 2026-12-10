@@ -79,16 +79,14 @@ const channelList =
   <!-- The address book -->
   <section id="address-book" class="book surface-paper grain section" aria-labelledby="book-title">
     <div class="shell">
-      <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
-        <div class="lg:col-span-7">
+      <div class="section-head section-head-stack">
+        <div>
           <p class="eyebrow reveal">The address book</p>
           <h2 id="book-title" class="display chapter-title mt-5 text-mahogany reveal">Where to Find Us.</h2>
         </div>
-        <div class="lg:col-span-5">
-          <p class="lede reveal" style="--reveal-delay: 120ms">
-            {entryCount} entries, all of them real. Every line opens in a new tab, so this page will still be here when you come back.
-          </p>
-        </div>
+        <p class="lede reveal" style="--reveal-delay: 120ms">
+          {entryCount} entries, all of them real. Every line opens in a new tab, so this page will still be here when you come back.
+        </p>
       </div>
 
       <div class="ledger reveal">
@@ -105,7 +103,7 @@ const channelList =
                 <span class="fell entry-no" aria-hidden="true">{e.numeral}.</span>
                 <span class="entry-station">
                   <span class="display entry-name">{e.label}</span>
-                  {e.filed && <span class:list={['entry-filed', { 'is-personal': e.personal }]}><span class="sr-only">, </span>{e.filed}</span>}
+                  {e.filed && <span class:list={['entry-filed', { 'is-personal': e.personal, fell: e.personal }]}><span class="sr-only">, </span>{e.filed}</span>}
                 </span>
                 <span class="entry-detail">
                   <span class="fell entry-handle"><span class="sr-only">, </span>{e.handle}</span>
@@ -248,11 +246,24 @@ const channelList =
   .telegram-tape span:nth-child(1) { transform: rotate(-0.6deg); }
   .telegram-tape span:nth-child(2) { transform: translateX(0.5rem) rotate(0.5deg); }
   .telegram-tape span:nth-child(3) { transform: rotate(-0.3deg); }
+  /* Narrow screens: less tilt and letter-spacing so the strips stay readable and clear of each other */
+  @media (max-width: 479px) {
+    .telegram-tape { gap: 0.55rem; }
+    .telegram-tape span {
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      padding: 0.38rem 0.55rem 0.34rem;
+    }
+    .telegram-tape span:nth-child(1) { transform: rotate(-0.2deg); }
+    .telegram-tape span:nth-child(2) { transform: translateX(0.2rem) rotate(0.15deg); }
+    .telegram-tape span:nth-child(3) { transform: rotate(-0.1deg); }
+  }
   .telegram-tape b { font-weight: 600; color: rgb(72 42 27 / 0.72); }
   .telegram-foot { margin-top: 1.4rem; font-size: 0.98rem; line-height: 1.4; color: rgb(72 42 27 / 0.85); }
 
   /* ---------- Address book ---------- */
-  .ledger { margin-top: clamp(2.75rem, 6vw, 4.5rem); }
+  /* section-head already leaves a bottom margin; keep only a small gap before the ledger */
+  .ledger { margin-top: 0.5rem; }
   .ledger-head { display: none; }
   .ledger-list { border-top: 1px solid rgb(72 42 27 / 0.55); }
   .ledger-list li { border-bottom: 1px solid rgb(72 42 27 / 0.3); }
@@ -284,8 +295,10 @@ const channelList =
     color: rgb(72 42 27 / 0.82);
   }
   .entry-filed.is-personal {
-    padding: 0.28rem 0.55rem 0.24rem;
-    border: 1px solid rgb(72 42 27 / 0.6);
+    font-size: 1.05rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--mahogany);
   }
   /* Call sign and description travel together until there is room for a column each */
@@ -319,13 +332,16 @@ const channelList =
     letter-spacing: 0;
     transition: transform 0.45s var(--ease-out);
   }
-  .entry:hover { padding-left: 0.6rem; }
-  .entry:hover .entry-name {
+  .entry:hover,
+  .entry:focus-visible { padding-left: 0.6rem; }
+  .entry:hover .entry-name,
+  .entry:focus-visible .entry-name {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.16em;
   }
-  .entry:hover .entry-arrow { transform: translate(0.2rem, -0.2rem); }
+  .entry:hover .entry-arrow,
+  .entry:focus-visible .entry-arrow { transform: translate(0.2rem, -0.2rem); }
 
   /* Narrow phones: the arrow alone marks the link, so long names keep their room.
      The word "Open" stays available to screen readers. */
@@ -393,6 +409,7 @@ const channelList =
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .entry:hover { padding-left: 0; }
+    .entry:hover,
+    .entry:focus-visible { padding-left: 0; }
   }
 </style>

@@ -37,17 +37,20 @@ Rules:
 | (default) | Instrument Sans | Body, navigation, interface |
 | `.eyebrow` | Instrument Sans caps | Small label above a heading. Add `no-rule` to drop the leading line |
 | `.lede` | Instrument Sans | Intro paragraph under a heading |
-| `.page-title` | size only | h1 of a page (use with `.display`) |
-| `.chapter-title` | size only | h2 of a section (use with `.display`) |
+| `.page-title` | size only | h1 of a page (use with `.display`). Caps around 4.75rem |
+| `.chapter-title` | size only | h2 of a section (use with `.display`). Caps around 3.75rem |
+| `.section-head` | layout | Section opener. Variants: `-stack` (title then lede), `-split` (two columns), `-aside` (title + ruled aside) |
 
 Do not add other fonts. Do not use all-caps Besley. Do not set long paragraphs in `.fell`.
+
+Logo stand-in (until `public/brand/logo.*` exists): Instrument Sans caps for "Frontier", Besley for "Adventurers" — never all-caps Besley.
 
 IM Fell English has old-style figures: a `1` reads like a small capital I and a `5` drops below the baseline. Set scores and other numbers that must be read at a glance in Besley, or spell them out ("One entry", "out of five").
 
 ## Ready-made classes (see `src/styles/global.css`)
 
-- Layout: `.shell` (page container with side padding), `.section` (vertical rhythm).
-- Surfaces: `.surface-jungle`, `.surface-deep`, `.surface-paper`, `.surface-midnight`, `.surface-mahogany`. Add `.grain` for the paper/film grain. `.lantern` adds one soft warm light pool.
+- Layout: `.shell` (page container with side padding), `.section` (vertical rhythm), `.section-head` / `.section-head-stack` / `.section-head-split` / `.section-head-aside` (section openers).
+- Surfaces: `.surface-jungle`, `.surface-deep`, `.surface-paper`, `.surface-midnight`, `.surface-mahogany`. Add `.grain` for the paper/film grain. `.lantern` adds one soft warm light pool. Header stays solid — no glass or `backdrop-filter`.
 - Buttons: `.btn .btn-brass` (primary), `.btn .btn-ghost` (secondary on dark), `.btn .btn-ink` (on paper). Put `<span class="arrow" aria-hidden="true">→</span>` inside for the moving arrow.
 - Text link: `.link` (works on dark and on paper).
 - Ornaments: `.ornament` (diamond between hairlines: `<div class="ornament" aria-hidden="true"><span></span></div>`), `.rule-double`, `.stamp` (do not put `.stamp` and `.reveal` on the same element: both set `transform`).
@@ -57,10 +60,10 @@ IM Fell English has old-style figures: a `1` reads like a small capital I and a 
 ## Layout principles
 
 - Editorial, not a card grid. Vary the composition: asymmetric columns, one large image against a narrow text column, numbered lists with hairlines, pull quotes. Avoid rows of identical boxes.
-- No rounded cards, no glass panels, no drop-shadow glows, no gradient text, no emoji as icons.
+- No rounded cards, no glass panels, no backdrop-filter blur, no drop-shadow glows, no gradient text, no emoji as icons.
 - Corners are square. Lines are 1px. Depth comes from layering and texture, not shadows.
-- Generous whitespace. Headings are large; body copy stays 60 to 70 characters wide.
-- Each section opens with an `.eyebrow` (often a chapter mark such as "Chapter II · The Crew") and a `.display` heading.
+- Generous whitespace. Headings are large but capped; body copy stays 60 to 70 characters wide.
+- Each section opens with an `.eyebrow` (often a chapter mark such as "Chapter II · The Crew") and a `.display` heading. Vary the opener with `.section-head` variants so chapters do not all share the same 7/5 grid.
 - Mobile is designed first: single column, 24px side padding, touch targets at least 44px, no horizontal scrolling of the page.
 
 ## Motion
@@ -97,4 +100,4 @@ Friendly, curious, a bit dry. We are five friends, not a travel agency. Write "w
 - `src/lib/paths.ts`: `href('about')` builds links that respect the deploy base path. Always use it for internal links.
 - Scoped class names: do not reuse Tailwind utility names (`contents`, `container`, `hidden`, `block`, `grid`, `table`) as component class names. Tailwind's utility of the same name wins and silently changes the layout.
 - Anchor targets: `html` already has `scroll-padding-top` for the fixed header. Give a target at most a small `scroll-margin-top` (1.5rem); a full header height on top of it lands too low.
-- `src/components/Logo.astro`: the logo slot. Put the official file in `public/brand/` (see the comment in that file).
+- `src/components/Logo.astro`: the logo slot. Put the official file in `public/brand/` (see the comment in that file). Until then the wordmark is Instrument Sans caps ("Frontier") over Besley ("Adventurers").

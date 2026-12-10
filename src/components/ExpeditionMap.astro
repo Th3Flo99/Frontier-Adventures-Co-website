@@ -24,7 +24,7 @@ interface Props {
 }
 const {
   eyebrow = 'Chapter I · The Expedition Map',
-  title = 'A Chart of Known Adventures',
+  title = 'Where we have been',
   headingLevel = 2,
   plate = 'II',
 } = Astro.props;
@@ -247,17 +247,17 @@ const jokes = [
   style={`--chart-ratio:${worldRatio};--nojs-transform:${noJsTransform};--nojs-k:${noJsK}`}
 >
   <div class="shell">
-    <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
-      <div class="lg:col-span-7">
+    <header class="section-head section-head-aside">
+      <div>
         <p class="eyebrow reveal">{eyebrow}</p>
         <Heading id="expedition-map-title" class="display chapter-title mt-5 text-parchment-light reveal">{title}</Heading>
       </div>
-      <div class="lg:col-span-5">
+      <div class="section-aside">
         <p class="lede reveal" style="--reveal-delay: 120ms">
-          Every pin on this chart is somewhere we have actually been. Choose one and the chart takes you there, with the journal open at the right page.
+          Every pin is a place we have actually stood. Pick one and the chart opens the matching journal page.
         </p>
       </div>
-    </div>
+    </header>
   </div>
 
   <div class="plate-wrap">

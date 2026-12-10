@@ -1,10 +1,10 @@
 ---
-// The Adventure Archive: everything we have published, bound as one journal.
+// The Archive: everything we have published, bound as one journal.
 // A contents page, the expedition chart, then four chapters (one per category in
 // src/lib/adventures.ts). Each chapter is laid out differently on purpose:
 //   I   Theme Parks        a featured review as a journal page, with a tipped-in photograph
 //   II  Cruise Adventures  a spread: tall photograph against a narrow column of log entries
-//   III Food & Discoveries a ruled ledger with crew averages
+//   III Food & Discoveries a short teaser into the full food log
 //   IV  Travel Journals    a list of longer stories
 // Content honesty: every line below comes from src/data. A chapter with nothing in it is left
 // out (and the others are numbered on), so the archive never shows an empty page.
@@ -19,7 +19,6 @@ const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const count = (n: number, one: string, many = `${one}s`) => `${words[n] ?? n} ${n === 1 ? one : many}`;
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-const pad = (n: number) => String(n).padStart(2, '0');
 
 // Review dates are "YYYY-MM" or "YYYY-MM-DD". Formatted in UTC so no timezone can shift the day.
 const formatDate = (value?: string) => {
@@ -81,11 +80,13 @@ const cruiseLog = [...cruises.list.filter((e) => e.kind === 'review'), ...cruise
 const cruiseOnlyFood = cruiseLog.length > 0 && cruiseLog.every((e) => e.kind === 'food');
 // ----- Chapter III: food -----
 const foodChapter = chapter('food') ?? { ...allChapters[2], numeral: 'III' };
-const ledger = [...foodChapter.list].sort(byScore);
-// Who has actually scored, read from the data in order of first appearance, so the ledger
+const foodLedger = [...foodChapter.list].sort(byScore);
+const foodTeaser = foodLedger.slice(0, 2);
+// Who has actually scored, read from the data in order of first appearance, so the teaser
 // never implies a score from someone who has not given one.
 const scorers = foodScorers;
 const scorerNames = new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunction' }).format(scorers);
+const foodTally = capital(count(foodLedger.length, 'plate'));
 
 // ----- Chapter IV: journals -----
 const journals = chapter('journals') ?? { ...allChapters[3], numeral: 'IV' };
@@ -119,7 +120,7 @@ const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
     <div class="shell">
       <p class="eyebrow reveal">The crew’s journal</p>
       <h1 id="archive-title" class="display page-title head-title text-parchment-light reveal" style="--reveal-delay: 80ms">
-        The Adventure Archive
+        The Archive
       </h1>
 
       <div class="rule-double head-rule reveal" style="--reveal-delay: 120ms" aria-hidden="true"></div>
@@ -155,21 +156,21 @@ const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
   </section>
 
   <!-- Plates are numbered in page order: the chart is Plate I, the photographs follow as II to IV -->
-  <ExpeditionMap eyebrow="The chart" plate="I" />
+  <ExpeditionMap eyebrow="Plate I · The chart" title="Where we have been" plate="I" />
 
   <!-- Chapter: a featured review, set as a journal page -->
   {isShown('theme-parks') && (
   <section id="theme-parks" class="parks surface-paper grain section" aria-labelledby="theme-parks-title">
     <div class="shell">
-      <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
-        <div class="lg:col-span-7">
+      <header class="section-head section-head-aside">
+        <div>
           <p class="eyebrow reveal">Chapter {parks.numeral} · {parks.kicker}</p>
           <h2 id="theme-parks-title" class="display chapter-title mt-5 text-mahogany reveal">{parks.title}</h2>
         </div>
-        <div class="lg:col-span-5">
+        <div class="section-aside">
           <p class="lede reveal" style="--reveal-delay: 120ms">{parks.description}</p>
         </div>
-      </div>
+      </header>
 
       <div class="parks-body">
         {featured && (
@@ -353,7 +354,7 @@ const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
 
   )}
 
-  <!-- Chapter: the ledger -->
+  <!-- Chapter: a short teaser into the food log -->
   {isShown('food') && (
   <section id="food" class="foodc surface-jungle grain section" aria-labelledby="food-title">
     <div class="shell">
@@ -363,7 +364,7 @@ const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
           <h2 id="food-title" class="display chapter-title mt-5 text-parchment-light reveal">{foodChapter.title}</h2>
           <p class="lede mt-7 reveal" style="--reveal-delay: 120ms">{foodChapter.description}</p>
           <p class="fell food-note reveal" style="--reveal-delay: 160ms">
-            The ledger keeps the crew average out of five, highest first.{scorers.length > 0 && ` Named scores so far are from ${scorerNames}.`} Ties are settled at the table.
+            {foodTally} on file, ranked by crew average out of five.{scorers.length > 0 && ` Named scores so far are from ${scorerNames}.`} The full log lives on its own page.
           </p>
         </div>
         <figure class="food-plate">
@@ -379,37 +380,29 @@ const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
         </figure>
       </div>
 
-      <div class="ledger">
-        <div class="ledger-head" aria-hidden="true">
-          <span>No.</span>
-          <span>Entry</span>
-          <span>Where</span>
-          <span class="ledger-head-score">Crew average</span>
-        </div>
-        <ol class="ledger-list" role="list">
-          {ledger.map((e, i) => (
-            <li class="ledger-row reveal">
-              <span class="fell ledger-no" aria-hidden="true">{pad(i + 1)}</span>
-              <div class="ledger-main">
-                <h3 class="display ledger-name"><a href={e.url}>{e.title}</a></h3>
-                <p class="ledger-summary">{e.summary}</p>
-              </div>
-              <p class="ledger-where">
-                <span class="ledger-kind">{e.label}</span>
-                <span class="fell ledger-place">{e.place}</span>
-              </p>
-              <p class="ledger-score">
-                <span class="sr-only">{e.scoreLabel}</span>
-                <span aria-hidden="true" class="ledger-score-vis">
-                  <span class="display ledger-score-num">{scoreText(e)}</span>
-                  <span class="meter" style={`--score:${(e.score / 5).toFixed(3)}`}></span>
-                </span>
-              </p>
-            </li>
-          ))}
-        </ol>
-        <div class="ledger-foot reveal">
-          <p class="fell ledger-foot-note">The complete food log, plate by plate, has a page of its own.</p>
+      <div class="food-teaser">
+        {foodTeaser.length > 0 && (
+          <ol class="food-teaser-list" role="list">
+            {foodTeaser.map((e) => (
+              <li class="food-teaser-item reveal">
+                <a href={e.url} class="food-teaser-link">
+                  <span class="display food-teaser-name">{e.title}</span>
+                  <span class="fell food-teaser-place">{[e.label, e.place].filter(Boolean).join(' · ')}</span>
+                  <span class="food-teaser-score">
+                    <span class="sr-only">{e.scoreLabel}</span>
+                    <span aria-hidden="true" class="display">{scoreText(e)}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        )}
+        <div class="food-teaser-foot reveal">
+          <p class="fell food-teaser-note">
+            {foodLedger.length > foodTeaser.length
+              ? `Plus ${count(foodLedger.length - foodTeaser.length, 'more plate')} in the full log.`
+              : 'The complete food log, plate by plate, has a page of its own.'}
+          </p>
           <a href={href('food')} class="btn btn-brass">Open the Food Log <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -455,9 +448,7 @@ const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
   .entry-meta,
   .verdict-label,
   .notes-title,
-  .log-kind,
-  .ledger-head,
-  .ledger-kind {
+  .log-kind {
     font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.2em;
@@ -771,7 +762,8 @@ const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
   /* The whole entry is the target; the title carries the link */
   .log-title a::after { content: ''; position: absolute; inset: 0; }
   .log-title a { transition: color 0.3s; }
-  .log-entry:hover .log-title a { color: var(--gold-bright); }
+  .log-entry:hover .log-title a,
+  .log-entry:focus-within .log-title a { color: var(--gold-bright); }
   .log-body {
     margin-top: 0.85rem;
     max-width: 34rem;
@@ -864,10 +856,10 @@ const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
     .cruise-grid:not(:has(.cruise-log)) { grid-template-rows: auto; }
     .cruise-grid:not(:has(.cruise-log)) .cruise-plate { grid-row: 1; }
     .cruise-photo {
-      aspect-ratio: 2 / 3;
+      aspect-ratio: 3 / 4;
       width: 100%;
-      min-height: 30rem;
-      max-height: min(54rem, calc(100vh - var(--header-h) - 6.5rem));
+      min-height: 22rem;
+      max-height: min(38rem, calc(100vh - var(--header-h) - 8rem));
     }
     .cruise-caption { text-align: right; }
   }
@@ -899,73 +891,54 @@ const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
     color: rgb(232 211 165 / 0.82);
   }
 
-  .ledger { margin-top: clamp(3rem, 7vw, 5.5rem); }
-  .ledger-head { display: none; color: var(--gold); }
-  .ledger-list { border-top: 1px solid rgb(196 154 80 / 0.55); }
-  .ledger-row {
-    position: relative;
+  .food-teaser { margin-top: clamp(3rem, 7vw, 5.5rem); }
+  .food-teaser-list { border-top: 1px solid rgb(196 154 80 / 0.55); max-width: 40rem; }
+  .food-teaser-item { border-bottom: 1px solid rgb(232 211 165 / 0.16); }
+  .food-teaser-link {
     display: grid;
-    grid-template-columns: 2.4rem minmax(0, 1fr) auto;
-    column-gap: 0.75rem;
-    row-gap: 0.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    row-gap: 0.2rem;
     align-items: baseline;
-    padding: 1.4rem 0 1.5rem;
-    border-bottom: 1px solid rgb(232 211 165 / 0.16);
+    padding: 1.1rem 0;
+    color: inherit;
   }
-  /* Ledger rule: a second hairline under every row, as on ruled account paper */
-  .ledger-row::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 2px 0;
-    height: 1px;
-    background: rgb(232 211 165 / 0.07);
-    pointer-events: none;
-  }
-  .ledger-no { font-size: 1.1rem; color: var(--gold); }
-  .ledger-main { grid-column: 2; grid-row: 1 / span 1; }
-  .ledger-name {
-    font-size: clamp(1.4rem, 1.2rem + 1.1vw, 2rem);
-    line-height: 1.12;
+  .food-teaser-name {
+    grid-column: 1;
+    font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
+    line-height: 1.15;
     color: var(--parchment-light);
+    transition: color 0.3s;
   }
-  .ledger-name { transition: transform 0.5s var(--ease-out); }
-  .ledger-name a { transition: color 0.3s; }
-  .ledger-name a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-  .ledger-row:hover .ledger-name a { color: var(--gold-bright); }
-  .ledger-summary {
-    margin-top: 0.55rem;
-    max-width: 36rem;
-    font-size: 0.98rem;
-    line-height: 1.6;
-    color: rgb(232 211 165 / 0.84);
-    text-wrap: pretty;
+  .food-teaser-place {
+    grid-column: 1;
+    font-size: 1.02rem;
+    line-height: 1.35;
+    color: rgb(232 211 165 / 0.78);
   }
-  .ledger-where {
-    grid-column: 2 / -1;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.15rem 0.9rem;
+  .food-teaser-score {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    font-size: 1.45rem;
+    line-height: 1;
+    color: var(--gold);
   }
-  .ledger-kind { color: rgb(232 211 165 / 0.78); }
-  .ledger-place { font-size: 1.02rem; line-height: 1.4; color: rgb(232 211 165 / 0.82); }
-  .ledger-score { grid-column: 3; grid-row: 1; justify-self: end; }
-  .ledger-score-vis { display: grid; justify-items: end; gap: 0.5rem; }
-  .ledger-score-num { font-size: clamp(1.5rem, 1.3rem + 1vw, 2.1rem); line-height: 1; color: var(--gold); }
-  .ledger-score .meter { width: 3rem; }
+  .food-teaser-link:hover .food-teaser-name,
+  .food-teaser-link:focus-visible .food-teaser-name { color: var(--gold-bright); }
 
-  .ledger-foot {
+  .food-teaser-foot {
     display: grid;
     gap: 1.25rem;
     margin-top: 2.25rem;
   }
-  .ledger-foot-note { font-size: 1.1rem; line-height: 1.4; color: rgb(232 211 165 / 0.8); max-width: 26rem; }
-  .ledger-foot .btn { justify-self: start; }
+  .food-teaser-note { font-size: 1.1rem; line-height: 1.4; color: rgb(232 211 165 / 0.8); max-width: 26rem; }
+  .food-teaser-foot .btn { justify-self: start; }
 
   @media (min-width: 640px) {
     .food-photo :global(.food-img) { aspect-ratio: 4 / 5; }
     .food-plate { max-width: 24rem; }
-    .ledger-foot { grid-template-columns: 1fr auto; align-items: center; }
+    .food-teaser-foot { grid-template-columns: 1fr auto; align-items: center; }
   }
   @media (min-width: 720px) and (max-width: 1023.98px) {
     .food-head {
@@ -975,30 +948,6 @@ const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
     }
     .food-plate { grid-column: 1; grid-row: 1; max-width: none; }
     .food-intro { grid-column: 2; grid-row: 1; padding-bottom: 2.75rem; }
-  }
-  @media (min-width: 900px) {
-    .ledger-head,
-    .ledger-row {
-      display: grid;
-      grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 15rem) 8.5rem;
-      column-gap: 2rem;
-    }
-    .ledger-head { padding-bottom: 0.9rem; }
-    .ledger-head-score { text-align: right; }
-    .ledger-row { padding: 1.75rem 0 1.85rem; }
-    .ledger-row:hover .ledger-name { transform: translateX(0.5rem); }
-    .ledger-no { font-size: 1.35rem; }
-    .ledger-main { grid-column: 2; }
-    .ledger-where {
-      grid-column: 3;
-      grid-row: 1;
-      display: grid;
-      gap: 0.3rem;
-      align-content: start;
-      padding-top: 0.5rem;
-    }
-    .ledger-score { grid-column: 4; }
-    .ledger-score .meter { width: 4.5rem; }
   }
   @media (min-width: 1024px) {
     .food-head {
@@ -1033,6 +982,5 @@ const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
     .toc-link:focus-visible,
     .note:hover,
     .note:focus-visible { padding-left: 0; }
-    .ledger-row:hover .ledger-name { transform: none; }
   }
 </style>

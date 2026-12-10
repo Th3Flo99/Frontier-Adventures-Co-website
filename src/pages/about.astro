@@ -115,7 +115,7 @@ const crewCount = inWords(crew.length);
 
 <Layout
   title="Meet the Crew · Five Belgian Friends · Frontier Adventurers"
-  description="Meet the Frontier Adventurers crew: a Belgian group of five friends and family who share a passion for theme parks, Disney cruises, travel and adventure."
+  description="Five friends and family from Belgium. Theme parks, Disney cruises and the trips between them — each with a file below."
 >
   <!-- Title page: the whole crew, then the roll -->
   <section class="crew-head surface-deep grain lantern" aria-labelledby="crew-title">
@@ -126,7 +126,7 @@ const crewCount = inWords(crew.length);
       </div>
 
       <p class="lede crew-lede reveal" style="--reveal-delay: 160ms">
-        We are a Belgian group of five friends and family who share a passion for theme parks, Disney cruises, travel and adventure. Each of us has a file below.
+        Five friends and family from Belgium. Theme parks, Disney cruises and the trips between them — each with a file below.
       </p>
 
       <figure class="frontis">
@@ -322,11 +322,13 @@ const crewCount = inWords(crew.length);
     color: var(--parchment-light);
     transition: padding-left 0.5s var(--ease-out), color 0.3s;
   }
-  .roll-link:hover { padding-left: 0.5rem; color: var(--gold-bright); }
+  .roll-link:hover,
+  .roll-link:focus-visible { padding-left: 0.5rem; color: var(--gold-bright); }
   .roll-no { font-size: 1rem; color: var(--gold); }
   .roll-name { font-size: 1.3rem; line-height: 1.15; }
   .roll-role { font-size: 1rem; color: rgb(232 211 165 / 0.78); text-align: right; transition: color 0.3s; }
-  .roll-link:hover .roll-role { color: var(--parchment); }
+  .roll-link:hover .roll-role,
+  .roll-link:focus-visible .roll-role { color: var(--parchment); }
 
   @media (min-width: 1024px) {
     .crew-head-grid {
@@ -580,6 +582,7 @@ const crewCount = inWords(crew.length);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .roll-link:hover { padding-left: 0; }
+    .roll-link:hover,
+    .roll-link:focus-visible { padding-left: 0; }
   }
 </style>

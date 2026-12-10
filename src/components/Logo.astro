@@ -30,7 +30,7 @@ const file = find(`logo-${tone}`) ?? find('logo');
 
 <style>
   .logo-img { display: block; width: auto; }
-  .logo-header { height: 2.5rem; }
+  .logo-header { height: 2.75rem; }
   .logo-menu { height: 3rem; }
   .logo-footer { height: 4.5rem; }
   .logo-hero { height: clamp(4rem, 9vw, 7rem); }
@@ -38,25 +38,29 @@ const file = find(`logo-${tone}`) ?? find('logo');
   .wordmark {
     display: inline-flex;
     flex-direction: column;
-    font-family: 'Besley Variable', Besley, Georgia, serif;
-    font-weight: 600;
     line-height: 0.95;
     color: var(--parchment);
   }
   .tone-dark { color: var(--mahogany-deep); }
+  /* Caps sit in Instrument Sans so Besley is never forced into all-caps (DESIGN.md). */
   .wm-top {
-    font-size: 0.5em;
+    font-family: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
+    font-size: 0.42em;
     font-weight: 600;
-    letter-spacing: 0.42em;
+    letter-spacing: 0.36em;
     text-transform: uppercase;
     color: var(--gold);
-    margin-bottom: 0.3em;
+    margin-bottom: 0.28em;
   }
   .tone-dark .wm-top { color: var(--mahogany); }
-  .wm-bottom { letter-spacing: -0.01em; }
+  .wm-bottom {
+    font-family: 'Besley Variable', Besley, Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
 
-  .wordmark-header { font-size: 1.45rem; }
-  .wordmark-menu { font-size: 1.7rem; }
-  .wordmark-footer { font-size: 2.4rem; }
-  .wordmark-hero { font-size: clamp(2rem, 1.2rem + 3vw, 3.4rem); }
+  .wordmark-header { font-size: 1.6rem; }
+  .wordmark-menu { font-size: 1.85rem; }
+  .wordmark-footer { font-size: 2.55rem; }
+  .wordmark-hero { font-size: clamp(2.15rem, 1.25rem + 3.1vw, 3.55rem); }
 </style>

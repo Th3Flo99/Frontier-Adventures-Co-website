@@ -20,25 +20,25 @@ export const categories: Category[] = [
     id: 'theme-parks',
     title: 'Theme Parks',
     kicker: 'Parks, hotels and attractions',
-    description: 'Park days, hotel stays and honest verdicts from the resorts we have visited.',
+    description: 'The park days and hotel stays we have put on paper so far, with the scores we still stand by.',
   },
   {
     id: 'cruises',
     title: 'Cruise Adventures',
     kicker: 'Ships, dining and days at sea',
-    description: 'What life on board is really like: the ships, the dining and the days at sea.',
+    description: 'Sailings on record, plus the dining notes and days at sea we bothered to write down.',
   },
   {
     id: 'food',
     title: 'Food & Discoveries',
     kicker: 'Snacks, restaurants and recommendations',
-    description: 'Everything worth eating along the way, each entry scored out of five.',
+    description: 'Snacks and restaurant tables scored out of five by whoever was at the table.',
   },
   {
     id: 'journals',
     title: 'Travel Journals',
     kicker: 'Trip reports and stories',
-    description: 'Longer stories and practical guides from our trips.',
+    description: 'Longer trip write-ups, filed when we have more to say than a score.',
   },
 ];
 

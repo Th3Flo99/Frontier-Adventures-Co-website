@@ -242,7 +242,7 @@ const star = 'M12 2.4l2.95 6.2 6.75.9-4.95 4.7 1.25 6.75L12 17.7l-6 3.25 1.25-6.
       ))}
 
       <div class="journal-close">
-        <p class="fell journal-close-note reveal">That is every review so far.</p>
+        <p class="fell journal-close-note reveal">That is every review filed so far.</p>
         <p class="journal-close-links reveal">
           {foodItems.length > 0
             ? <a href={href('food')} class="link">The food ledger <span class="arrow" aria-hidden="true">→</span></a>
@@ -282,7 +282,8 @@ const star = 'M12 2.4l2.95 6.2 6.75.9-4.95 4.7 1.25 6.75L12 17.7l-6 3.25 1.25-6.
     color: var(--parchment);
     transition: color 0.3s, padding-left 0.5s var(--ease-out);
   }
-  .toc-link:hover { color: var(--gold-bright); padding-left: 0.5rem; }
+  .toc-link:hover,
+  .toc-link:focus-visible { color: var(--gold-bright); padding-left: 0.5rem; }
   .toc-no { color: rgb(232 211 165 / 0.72); }
   .toc-title { font-size: 1.25rem; line-height: 1.2; }
   .toc-date { grid-column: 2; color: rgb(232 211 165 / 0.78); }
@@ -407,7 +408,7 @@ const star = 'M12 2.4l2.95 6.2 6.75.9-4.95 4.7 1.25 6.75L12 17.7l-6 3.25 1.25-6.
   .entry-row + .entry-row { margin-top: clamp(2rem, 4vw, 2.75rem); }
 
   .margin-note { color: rgb(72 42 27 / 0.86); font-size: 1.05rem; line-height: 1.3; }
-  .margin-note.eyebrow { font-size: 0.7rem; color: var(--mahogany); }
+  .margin-note.eyebrow { font-size: 0.78rem; color: var(--mahogany); }
 
   .take-text {
     font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem);

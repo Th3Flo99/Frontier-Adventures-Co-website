@@ -79,23 +79,23 @@ const channels = ['youtube', 'instagram', 'tiktok']
   <div class="sprockets" aria-hidden="true"></div>
 
   <div class="shell screening-shell">
-    <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
-      <div class="lg:col-span-7">
+    <header class="section-head section-head-aside">
+      <div>
         <p class="eyebrow reveal">Chapter IV · The Screening Room</p>
-        <h2 id="screening-title" class="display chapter-title mt-5 text-parchment-light reveal">Lights Down, Please.</h2>
+        <h2 id="screening-title" class="display chapter-title mt-5 text-parchment-light reveal">On our channels.</h2>
       </div>
-      <div class="lg:col-span-5">
+      <div class="section-aside">
         {hasFilms ? (
           <p class="lede reveal" style="--reveal-delay: 120ms">
-            Most of what we do ends up on film. Take a seat for the latest reel, or follow the whole programme on our channels.
+            Most of what we film lives here first. Press play for the latest reel, or follow the whole programme on YouTube, Instagram and TikTok.
           </p>
         ) : (
           <p class="lede reveal" style="--reveal-delay: 120ms">
-            Most of what we do ends up on film. No reel is threaded on this page yet: our latest films live on our channels, so take a ticket and we will see you there.
+            Nothing is queued on this page yet. The films live on our channels for now — pick a ticket and meet us there.
           </p>
         )}
       </div>
-    </div>
+    </header>
 
     {hasFilms && (
       <div class:list={['house', { 'house-solo': !showProgramme || !featured }]} data-screening>
