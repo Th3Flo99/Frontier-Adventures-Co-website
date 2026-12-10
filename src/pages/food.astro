@@ -155,7 +155,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
 
       <div id="food-grid" class="fare-list">
         {items.map((item) => (
-          <article id={item.id} class="food-card fare reveal" data-type={item.type} data-avg={item.avg}>
+          <article id={item.id} class="fare reveal" data-type={item.type} data-avg={item.avg}>
             <p class="fare-meta">
               <span>{item.kind}</span>
               {item.trip && (
@@ -184,7 +184,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
                   <LocalPhoto
                     src={item.hero.src}
                     alt={item.hero.alt}
-                    sizes="(min-width: 720px) 352px, 100vw"
+                    sizes="(min-width: 1024px) 28rem, (min-width: 720px) 352px, 100vw"
                     class="photo-grade"
                   />
                 </div>
@@ -195,7 +195,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
                       label={`More photos from ${item.name}`}
                       photos={item.gallery}
                       portrait={item.galleryPortrait}
-                      sizes="(min-width: 720px) 352px, 100vw"
+                      sizes="(min-width: 1024px) 28rem, (min-width: 720px) 352px, 100vw"
                     />
                   </div>
                 )}
@@ -233,7 +233,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
 
       <div class="ledger-close">
         <div class="ornament" aria-hidden="true"><span></span></div>
-        <p class="fell ledger-close-note reveal">That is the whole ledger, for now.</p>
+        <p class="fell ledger-close-note reveal">That is every plate filed so far.</p>
         <p class="ledger-close-links reveal">
           <a href={href('reviews')} class="link">Read the reviews <span class="arrow" aria-hidden="true">→</span></a>
           <a href={href('adventures')} class="link">See the adventures <span class="arrow" aria-hidden="true">→</span></a>
@@ -322,7 +322,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
   .controls-label {
     display: none;
     align-items: center;
-    font-size: 0.7rem;
+    font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
@@ -336,7 +336,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
     min-height: 3.5rem;
     min-width: 2.75rem;
     padding-inline: 0.15rem;
-    font-size: 0.74rem;
+    font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -344,6 +344,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
     transition: color 0.3s;
   }
   .filter-btn:hover,
+  .filter-btn:focus-visible,
   .filter-btn[aria-pressed='true'] { color: var(--parchment-light); }
   .filter-count {
     font-size: 0.95rem;
@@ -393,7 +394,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
     .sort-btn { border-top: 1px solid rgb(196 154 80 / 0.2); min-height: 3rem; }
   }
   @media (max-width: 359px) {
-    .filter-btn { letter-spacing: 0.1em; font-size: 0.7rem; }
+    .filter-btn { letter-spacing: 0.1em; font-size: 0.74rem; }
   }
   @media (min-width: 720px) {
     .controls-label { display: inline-flex; }
@@ -421,7 +422,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
     flex-wrap: wrap;
     align-items: center;
     gap: 0.35rem 0.75rem;
-    font-size: 0.7rem;
+    font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.22em;
     text-transform: uppercase;
@@ -461,9 +462,8 @@ const strike = 'M2.4 18.6 36.6 5.6';
     line-height: 1.35;
     color: rgb(232 211 165 / 0.8);
   }
-  /* The plate: a hero at its own shape, then the other photographs as a gallery.
-     Width stays at the old single-photo measure so a portrait does not take the whole page. */
-  .fare-photos { margin-top: 1.5rem; max-width: 22rem; }
+  /* The plate: a hero at its own shape, then the other photographs as a gallery. */
+  .fare-photos { margin-top: 1.5rem; max-width: min(28rem, 100%); }
   .fare-photo :global(img) {
     display: block;
     width: 100%;
@@ -498,7 +498,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
   }
   .fare-avg-label {
     order: 1;
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -545,7 +545,7 @@ const strike = 'M2.4 18.6 36.6 5.6';
   }
   .tally-name {
     grid-column: 1 / -1;
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -641,9 +641,25 @@ const strike = 'M2.4 18.6 36.6 5.6';
   }
   @media (min-width: 1024px) {
     .fare {
-      grid-template-columns: 5rem auto minmax(3rem, 1fr) 15rem;
+      grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.15fr) 15rem;
+      grid-template-areas:
+        'num meta   meta   avg'
+        'num name   name   avg'
+        '.   place  leader avg'
+        '.   photo  review tally';
       column-gap: 1.5rem;
     }
+    .fare-photos {
+      max-width: min(28rem, 100%);
+      margin-top: 1.5rem;
+      padding-right: 1rem;
+    }
+    .fare-review {
+      margin-top: 1.5rem;
+      max-width: none;
+      padding-right: 1.25rem;
+    }
+    .tally { margin-top: 1.5rem; }
   }
 
   /* ---------- Close ---------- */
@@ -674,23 +690,23 @@ const strike = 'M2.4 18.6 36.6 5.6';
   onPage(() => {
     const grid = document.getElementById('food-grid');
     const status = document.getElementById('food-status');
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('.food-card'));
+    const entries = Array.from(document.querySelectorAll<HTMLElement>('.fare-list > .fare'));
     const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
     const sortBtn = document.querySelector<HTMLButtonElement>('[data-sort]');
 
     const announce = () => {
       if (!status) return;
-      const visible = cards.filter((c) => c.style.display !== 'none').length;
+      const visible = entries.filter((c) => c.style.display !== 'none').length;
       const sorted = sortBtn?.getAttribute('aria-pressed') === 'true';
-      status.textContent = `Showing ${visible} of ${cards.length} items${sorted ? ', sorted by highest score' : ''}.`;
+      status.textContent = `Showing ${visible} of ${entries.length} items${sorted ? ', sorted by highest score' : ''}.`;
     };
 
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const type = btn.dataset.filter;
         filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        cards.forEach((card) => {
-          card.style.display = type === 'all' || card.dataset.type === type ? '' : 'none';
+        entries.forEach((entry) => {
+          entry.style.display = type === 'all' || entry.dataset.type === type ? '' : 'none';
         });
         announce();
       });
@@ -701,9 +717,9 @@ const strike = 'M2.4 18.6 36.6 5.6';
       const sortOn = sortBtn.getAttribute('aria-pressed') !== 'true';
       sortBtn.setAttribute('aria-pressed', String(sortOn));
       const ordered = sortOn
-        ? [...cards].sort((a, b) => parseFloat(b.dataset.avg ?? '0') - parseFloat(a.dataset.avg ?? '0'))
-        : cards;
-      ordered.forEach((card) => grid?.appendChild(card));
+        ? [...entries].sort((a, b) => parseFloat(b.dataset.avg ?? '0') - parseFloat(a.dataset.avg ?? '0'))
+        : entries;
+      ordered.forEach((entry) => grid?.appendChild(entry));
       announce();
     });
   });
