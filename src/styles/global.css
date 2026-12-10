@@ -94,9 +94,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--gold);
 }
@@ -112,7 +112,7 @@ body {
 .lede {
   font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
   line-height: 1.6;
-  color: rgb(232 211 165 / 0.86);
+  color: rgb(232 211 165 / 0.9);
   text-wrap: pretty;
 }
 
@@ -367,17 +367,50 @@ a:hover .photo-grade,
 
 .section { padding-block: clamp(4.5rem, 10vw, 9rem); }
 
-/* Chapter heading block used at the top of each section */
+/* Chapter heading block used at the top of each section.
+   Caps keep display type large without drowning the brand mark. */
 .chapter-title {
-  font-size: clamp(2.3rem, 1.4rem + 4.4vw, 5rem);
+  font-size: clamp(2.1rem, 1.35rem + 3.2vw, 3.75rem);
 }
 .page-title {
-  font-size: clamp(2.8rem, 1.5rem + 6.5vw, 6.5rem);
+  font-size: clamp(2.5rem, 1.4rem + 4.2vw, 4.75rem);
 }
 /* Phones held sideways: size the big titles from the short side, not the long one */
 @media (orientation: landscape) and (max-height: 500px) {
-  .page-title { font-size: clamp(2.4rem, 13vh, 3.4rem); }
-  .chapter-title { font-size: clamp(2rem, 11vh, 3rem); }
+  .page-title { font-size: clamp(2.2rem, 12vh, 3rem); }
+  .chapter-title { font-size: clamp(1.85rem, 10vh, 2.6rem); }
+}
+
+/* Section openers: three compositions so chapters do not all open the same way */
+.section-head {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.section-head .lede { margin: 0; max-width: 34rem; }
+.section-head-stack .chapter-title { max-width: 18ch; }
+.section-head-split {
+  gap: 1.75rem;
+}
+@media (min-width: 1024px) {
+  .section-head-split {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+.section-head-aside {
+  gap: 1rem;
+}
+.section-head-aside .chapter-title { max-width: 16ch; }
+.section-head-aside .section-aside {
+  max-width: 28rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid rgb(196 154 80 / 0.35);
+}
+.section-head-aside .section-aside .lede {
+  margin-top: 0.85rem;
+  font-size: clamp(1.02rem, 0.95rem + 0.35vw, 1.15rem);
 }
 
 /* ---------- Accessibility ---------- */
@@ -452,5 +485,4 @@ main:focus { outline: none; }
 ::-webkit-scrollbar-thumb {
   background: var(--gold);
   border: 2px solid var(--jungle-deep);
-  border-radius: 6px;
 }

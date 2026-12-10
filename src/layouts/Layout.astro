@@ -196,7 +196,7 @@ const jsonLd = {
       <div class="shell">
         <div class="footer-statement">
           <p class="eyebrow no-rule">Until the next entry</p>
-          <p class="display footer-title">The Adventure Continues.</p>
+          <p class="display footer-title">See you on the next trip.</p>
         </div>
 
         <div class="ornament" aria-hidden="true"><span></span></div>
@@ -204,8 +204,8 @@ const jsonLd = {
         <div class="footer-grid">
           <div class="footer-brand">
             <a href={base} aria-label={`${site.name}, home`}><Logo variant="footer" /></a>
-            <p class="mt-5 max-w-xs text-parchment/75">
-              A Belgian crew of five friends and family, chasing theme parks, cruise decks and good food.
+            <p class="footer-blurb">
+              Five friends and family from Belgium. Theme parks, cruise decks and good food, written down as we go.
             </p>
           </div>
 
@@ -427,17 +427,14 @@ const jsonLd = {
     transition: opacity 0.5s var(--ease-out);
   }
   .site-header.is-scrolled {
-    background: rgb(12 27 23 / 0.94);
+    background: rgb(12 27 23 / 0.97);
     box-shadow: 0 1px 0 rgb(196 154 80 / 0.28);
-  }
-  @supports (backdrop-filter: blur(8px)) {
-    .site-header.is-scrolled { background: rgb(12 27 23 / 0.93); backdrop-filter: blur(10px); }
   }
   .site-header.is-scrolled::before { opacity: 0; }
   /* Without JavaScript the header cannot tell when the page has scrolled: keep it solid */
-  :global(html:not(.js)) .site-header { background: rgb(12 27 23 / 0.94); box-shadow: 0 1px 0 rgb(196 154 80 / 0.28); }
+  :global(html:not(.js)) .site-header { background: rgb(12 27 23 / 0.97); box-shadow: 0 1px 0 rgb(196 154 80 / 0.28); }
   :global(html:not(.js)) .site-header::before { opacity: 0; }
-  :global(.menu-open) .site-header { background: transparent; box-shadow: none; backdrop-filter: none; }
+  :global(.menu-open) .site-header { background: transparent; box-shadow: none; }
   :global(.menu-open) .site-header::before { opacity: 0; }
 
   .header-inner {
@@ -609,7 +606,8 @@ const jsonLd = {
   @media (min-width: 640px) {
     .menu-link { grid-template-columns: 3.2rem auto 1fr; column-gap: 1.25rem; }
   }
-  .menu-link:hover { padding-left: 0.6rem; color: var(--mahogany); }
+  .menu-link:hover,
+  .menu-link:focus-visible { padding-left: 0.6rem; color: var(--mahogany); }
   .menu-num { font-size: 1.05rem; color: rgb(72 42 27 / 0.9); }
   .menu-label { font-size: clamp(1.7rem, 1.2rem + 2.6vw, 2.9rem); line-height: 1.1; }
   .menu-note {
@@ -649,8 +647,13 @@ const jsonLd = {
   .footer-statement { text-align: center; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
   .footer-title {
     margin-top: 1rem;
-    font-size: clamp(2.6rem, 1.2rem + 7vw, 7rem);
+    font-size: clamp(2.2rem, 1.1rem + 4.5vw, 4.25rem);
     color: var(--parchment-light);
+  }
+  .footer-blurb {
+    margin-top: 1.25rem;
+    max-width: 20rem;
+    color: rgb(232 211 165 / 0.86);
   }
   .footer-grid {
     display: grid;
@@ -666,9 +669,9 @@ const jsonLd = {
     .footer-brand { grid-column: auto; }
   }
   .footer-heading {
-    font-size: 0.7rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--gold);
     margin-bottom: 1rem;
@@ -687,8 +690,8 @@ const jsonLd = {
     margin-top: clamp(2.5rem, 6vw, 4rem);
     padding-top: 1.5rem;
     border-top: 1px solid rgb(232 211 165 / 0.18);
-    font-size: 0.85rem;
-    color: rgb(232 211 165 / 0.7);
+    font-size: 0.9rem;
+    color: rgb(232 211 165 / 0.82);
   }
   .footer-base p { text-wrap: pretty; }
   @media (min-width: 1100px) {

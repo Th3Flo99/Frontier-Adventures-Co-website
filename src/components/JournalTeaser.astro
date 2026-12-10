@@ -54,21 +54,17 @@ const chapters = categories
 
 <section id="journal" class="journal surface-deep grain section" aria-labelledby="journal-title">
   <div class="shell">
-    <div class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
-      <div class="lg:col-span-7">
-        <p class="eyebrow reveal">Chapter III · From the Journal</p>
-        <h2 id="journal-title" class="display chapter-title mt-5 text-parchment-light reveal">
-          Written Down Before We Forget.
-        </h2>
-      </div>
-      <div class="lg:col-span-5">
-        <p class="lede reveal" style="--reveal-delay: 120ms">
-          {food.length > 0
-            ? 'Reviews and food scores, so far. The journal is open at the latest review, next to the plates at the top of our food ledger.'
-            : `${capital(count(reviews.length, 'published review'))} so far. The journal is open at the latest one.`}
-        </p>
-      </div>
-    </div>
+    <header class="section-head section-head-stack">
+      <p class="eyebrow reveal">Chapter III · From the Journal</p>
+      <h2 id="journal-title" class="display chapter-title mt-5 text-parchment-light reveal">
+        From the latest page.
+      </h2>
+      <p class="lede reveal" style="--reveal-delay: 120ms">
+        {food.length > 0
+          ? 'The journal is open at the newest review, with the highest food scores sitting beside it.'
+          : `${capital(count(reviews.length, 'published review'))} so far. The journal is open at the latest one.`}
+      </p>
+    </header>
 
     <div class:list={['desk', { 'desk-solo': topFood.length === 0 }]}>
       {featured && (
@@ -372,9 +368,9 @@ const chapters = categories
       align-content: start;
       row-gap: 0.35rem;
       height: 100%;
-      padding: 1.5rem 1.5rem 1.75rem;
+      padding: 1.15rem 1.15rem 1.25rem 0;
     }
-    .chapters-list li:first-child .chapter { padding-left: 0; }
+    .chapters-list li + li .chapter { padding-left: 1.15rem; }
     .chapter-tally { grid-column: 1; }
   }
 
