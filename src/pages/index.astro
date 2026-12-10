@@ -112,14 +112,8 @@ import { href } from '../lib/paths';
   .hero-title { font-size: clamp(2.35rem, 0.95rem + 6.2vw, 4.6rem); }
   .hero-lede { max-width: 34rem; margin-top: 1.25rem; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin-top: 1.6rem; }
-  /* Brand mark leads the first viewport on phones; desktop title-card keeps the large lockup */
-  .hero-logo {
-    display: block;
-    margin-bottom: 1.35rem;
-  }
-  .hero-logo :global(.wordmark-hero) {
-    font-size: clamp(1.85rem, 1.1rem + 3.5vw, 2.6rem);
-  }
+  /* Header already carries the brand on phones; the large lockup belongs to the desktop title card */
+  .hero-logo { display: none; }
   .hero-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
   .hero-line > span {
     display: block;
@@ -162,7 +156,7 @@ import { href } from '../lib/paths';
       margin-top: 0;
       padding: calc(var(--header-h) + 0.5rem) 0 1.75rem 1.5rem;
     }
-    .hero-logo { margin-bottom: 0.65rem; }
+    .hero-logo { display: block; margin-bottom: 0.65rem; }
     .hero-logo :global(.wordmark-hero) { font-size: clamp(1.35rem, 7vh, 1.85rem); }
     .hero-copy :global(.eyebrow) { display: none; }
     .hero-title { margin-top: 0; font-size: clamp(1.7rem, 9.5vh, 2.45rem); }
