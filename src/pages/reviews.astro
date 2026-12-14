@@ -1,4 +1,5 @@
 ---
+import ChannelNext from '../components/ChannelNext.astro';
 import PhotoCarousel from '../components/PhotoCarousel.astro';
 import Layout from '../layouts/Layout.astro';
 import reviews from '../data/reviews.json';
@@ -249,6 +250,7 @@ const star = 'M12 2.4l2.95 6.2 6.75.9-4.95 4.7 1.25 6.75L12 17.7l-6 3.25 1.25-6.
             : <a href={href('about')} class="link">Meet the crew <span class="arrow" aria-hidden="true">→</span></a>}
           <a href={href('adventures')} class="link">See the adventures <span class="arrow" aria-hidden="true">→</span></a>
         </p>
+        <ChannelNext place="trips" align="center" />
       </div>
     </div>
   </section>

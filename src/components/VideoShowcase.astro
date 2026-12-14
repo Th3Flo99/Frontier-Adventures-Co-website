@@ -19,6 +19,8 @@ interface VideoEntry {
   title?: string;
   published?: string;
   poster?: string;
+  /** "short" is a vertical Short. Anything else is a horizontal film. */
+  format?: string;
 }
 
 const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
@@ -44,7 +46,11 @@ const films = ((videoData.videos ?? []) as unknown as VideoEntry[])
     const date = formatDate(v.published);
     const poster = typeof v.poster === 'string' ? v.poster.replace(/^\/+/, '') : '';
     if (platform === 'youtube' && /^[\w-]{6,20}$/.test(v.id ?? '')) {
-      return { kind: 'youtube' as const, platform, id: v.id as string, url: `https://www.youtube.com/watch?v=${v.id}`, title, date, poster };
+      const format = v.format === 'short' ? 'short' as const : 'film' as const;
+      const url = format === 'short'
+        ? `https://www.youtube.com/shorts/${v.id}`
+        : `https://www.youtube.com/watch?v=${v.id}`;
+      return { kind: 'youtube' as const, platform, id: v.id as string, format, url, title, date, poster };
     }
     if ((platform === 'instagram' || platform === 'tiktok') && /^https:\/\//.test(v.url ?? '')) {
       return { kind: 'link' as const, platform, id: '', url: v.url as string, title, date, poster };
@@ -52,7 +58,12 @@ const films = ((videoData.videos ?? []) as unknown as VideoEntry[])
     return null;
   })
   .filter((v): v is NonNullable<typeof v> => v !== null)
-  .map((v, i) => ({ ...v, numeral: roman[i] ?? String(i + 1), platformName: platformNames[v.platform] }));
+  .map((v, i) => ({
+    ...v,
+    numeral: roman[i] ?? String(i + 1),
+    platformName: platformNames[v.platform],
+    listing: v.kind === 'youtube' && v.format === 'short' ? 'YouTube Short' : platformNames[v.platform],
+  }));
 
 const hasFilms = films.length > 0;
 const featured = films.find((f) => f.kind === 'youtube');
@@ -87,7 +98,7 @@ const channels = ['youtube', 'instagram', 'tiktok']
       <div class="lg:col-span-5">
         {hasFilms ? (
           <p class="lede reveal" style="--reveal-delay: 120ms">
-            Most of what we do ends up on film. Take a seat for the latest reel, or follow the whole programme on our channels.
+            Our films and Shorts, straight from our YouTube channel. Press play whenever you like.
           </p>
         ) : (
           <p class="lede reveal" style="--reveal-delay: 120ms">
@@ -101,7 +112,7 @@ const channels = ['youtube', 'instagram', 'tiktok']
       <div class:list={['house', { 'house-solo': !showProgramme || !featured }]} data-screening>
         {featured && (
           <div class="screen reveal">
-            <div class="screen-frame" data-frame>
+            <div class:list={['screen-frame', { 'is-short': featured.format === 'short' }]} data-frame>
               <div class="screen-poster" data-poster>
                 {featured.poster ? (
                   posterIsLocal ? (
@@ -125,7 +136,7 @@ const channels = ['youtube', 'instagram', 'tiktok']
                 <p class="loader-text">Threading the reel</p>
               </div>
 
-              <button type="button" class="screen-play" data-play data-main-play data-id={featured.id} data-title={featured.title}>
+              <button type="button" class="screen-play" data-play data-main-play data-id={featured.id} data-format={featured.format} data-title={featured.title}>
                 <span class="play-ring" aria-hidden="true">
                   <svg viewBox="0 0 24 24" focusable="false"><path d="M9 6.5 L18 12 L9 17.5 Z" fill="currentColor" /></svg>
                 </span>
@@ -165,6 +176,7 @@ const channels = ['youtube', 'instagram', 'tiktok']
                         class="reel"
                         data-play
                         data-id={film.id}
+                        data-format={film.format}
                         data-title={film.title}
                         data-numeral={film.numeral}
                         data-date={film.date?.text}
@@ -173,7 +185,7 @@ const channels = ['youtube', 'instagram', 'tiktok']
                         <span class="fell reel-no" aria-hidden="true">{film.numeral}.</span>
                         <span class="reel-main">
                           <span class="display reel-title">{film.title}</span>
-                          <span class="fell reel-meta">{film.platformName}{film.date && `, ${film.date.text}`}</span>
+                          <span class="fell reel-meta">{film.listing}{film.date && `, ${film.date.text}`}</span>
                         </span>
                         <span class="reel-cue"><span class="sr-only">, </span><span data-cue>Play</span></span>
                       </button>
@@ -181,7 +193,7 @@ const channels = ['youtube', 'instagram', 'tiktok']
                         <span class="fell reel-no" aria-hidden="true">{film.numeral}.</span>
                         <span class="reel-main">
                           <span class="display reel-title">{film.title}</span>
-                          <span class="fell reel-meta">{film.platformName}{film.date && `, ${film.date.text}`}</span>
+                          <span class="fell reel-meta">{film.listing}{film.date && `, ${film.date.text}`}</span>
                         </span>
                         <span class="reel-cue"><span class="sr-only">, opens </span>YouTube <span aria-hidden="true">↗</span></span>
                       </a>
@@ -199,9 +211,11 @@ const channels = ['youtube', 'instagram', 'tiktok']
                 </li>
               ))}
             </ol>
-            <p class="fell programme-note">
-              {featured ? 'Reels marked with an arrow open on their own platform.' : 'Each reel opens on its own platform.'}
-            </p>
+            {films.some((film) => film.kind === 'link') && (
+              <p class="fell programme-note">
+                {featured ? 'Reels marked with an arrow open on their own platform.' : 'Each reel opens on its own platform.'}
+              </p>
+            )}
           </div>
         )}
       </div>
@@ -277,6 +291,7 @@ const channels = ['youtube', 'instagram', 'tiktok']
         if (!/^[\w-]{6,20}$/.test(id)) return;
 
         if (id !== current) {
+          frame.classList.toggle('is-short', trigger.dataset.format === 'short');
           const iframe = document.createElement('iframe');
           iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1`;
           iframe.title = title;
@@ -360,9 +375,23 @@ const channels = ['youtube', 'instagram', 'tiktok']
     gap: 3rem;
     margin-top: clamp(2.75rem, 6vw, 4.5rem);
   }
+  .screen,
+  .programme { min-width: 0; }
+
   @media (min-width: 1024px) {
     .house { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
     .house-solo { grid-template-columns: minmax(0, 1fr); max-width: 58rem; }
+    /* A Short stays a poster. Its title runs under the whole row, so a long
+       published title is not squeezed into the poster column. */
+    .house:has(.screen-frame.is-short) {
+      grid-template-columns: 20rem minmax(0, 1fr);
+      column-gap: 3rem;
+    }
+    .house:has(.screen-frame.is-short) .screen { display: contents; }
+    .house:has(.screen-frame.is-short) .screen-frame { grid-column: 1; grid-row: 1; width: 100%; }
+    .house:has(.screen-frame.is-short) .programme { grid-column: 2; grid-row: 1; }
+    .house:has(.screen-frame.is-short) .screen-caption,
+    .house:has(.screen-frame.is-short) .screen-notice { grid-column: 1 / -1; }
   }
 
   .screen-frame {
@@ -371,6 +400,12 @@ const channels = ['youtube', 'instagram', 'tiktok']
     background: var(--midnight-deep);
     box-shadow: 0 0 0 1px rgb(196 154 80 / 0.5);
     overflow: hidden;
+  }
+  /* Shorts are vertical. The width is capped so a 9:16 frame stays a poster, not a full-viewport tower. */
+  .screen-frame.is-short {
+    aspect-ratio: 9 / 16;
+    width: min(20rem, calc(70svh * 9 / 16));
+    max-width: 100%;
   }
   /* Inner keyline, like the mounted photographs elsewhere */
   .screen-frame::after {
@@ -544,6 +579,7 @@ const channels = ['youtube', 'instagram', 'tiktok']
     font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.6rem);
     line-height: 1.1;
     color: var(--parchment-light);
+    overflow-wrap: break-word;
   }
   .caption-date { margin-top: 0.4rem; font-size: 1.05rem; color: rgb(232 211 165 / 0.8); }
   .screen-notice {

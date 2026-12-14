@@ -1,0 +1,46 @@
+---
+// A next step under the food notes or the reviews: the crew's TikTok and Instagram,
+// using the handles and URLs already in src/data/site.json.
+import site from '../data/site.json';
+
+interface Props {
+  /** food: under the food notes. trips: under the reviews. */
+  place: 'food' | 'trips';
+  /** Center the line under a page close. The homepage ledger keeps it flush left. */
+  align?: 'start' | 'center';
+}
+
+const { place, align = 'start' } = Astro.props;
+const tiktok = site.socials.find((s) => s.id === 'tiktok');
+const instagram = site.socials.find((s) => s.id === 'instagram');
+---
+
+{tiktok && instagram && (
+  <p class:list={['channel-next fell', align === 'center' && 'is-center']}>
+    {place === 'food' ? 'More food moments from the crew on ' : 'More from our trips on '}
+    <a href={tiktok.url} target="_blank" rel="noopener">TikTok<span class="sr-only"> (opens in a new tab)</span></a>
+    {' and '}
+    <a href={instagram.url} target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span></a>
+    {`: ${tiktok.handle}`}
+  </p>
+)}
+
+<style>
+  .channel-next {
+    margin-top: 1.75rem;
+    max-width: 36rem;
+    font-size: 1.2rem;
+    line-height: 1.45;
+    color: rgb(232 211 165 / 0.86);
+  }
+  .channel-next a {
+    color: var(--gold);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    transition: color 0.3s;
+  }
+  .channel-next.is-center { margin-inline: auto; text-align: center; }
+  .channel-next a:hover { color: var(--gold-bright); }
+  .channel-next a:focus-visible { outline-color: var(--gold); }
+</style>
