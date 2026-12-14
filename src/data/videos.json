@@ -1,4 +1,40 @@
 {
-  "_readme": "Films shown in the Screening Room on the home page (src/components/VideoShowcase.astro). Add entries to \"videos\", newest first: the first YouTube entry becomes the featured film, the rest form the programme list. Entry shape: { \"platform\": \"youtube\" | \"instagram\" | \"tiktok\", \"id\": \"the YouTube video id, e.g. the part after watch?v= (YouTube only)\", \"url\": \"the full link to the post (Instagram and TikTok only)\", \"title\": \"the title as shown on the site\", \"published\": \"optional date, YYYY-MM-DD\", \"poster\": \"optional still image, a path inside public/ such as photos/florian/bus.jpg\" }. YouTube films play on the page, but only after the visitor presses play (nothing is requested from YouTube before that). Instagram and TikTok entries are shown as links that open the platform. Without a poster a designed title plate is shown; thumbnails are never fetched from YouTube. While the list is empty the section shows the three channels instead. Only add real, published videos.",
-  "videos": []
+  "_readme": "Films in the Screening Room on the home page (src/components/VideoShowcase.astro). The array order is the order on the page: the first YouTube entry is the one on the screen, and every entry is listed under On the programme. To feature a different film, move it to the top. Add a published film by appending an object. Shape: { \"platform\": \"youtube\", \"id\": \"the YouTube video id\", \"format\": \"short\" or \"film\" (Shorts are vertical, films are horizontal; omit only for a horizontal film), \"title\": \"the title exactly as published on YouTube\", \"published\": \"YYYY-MM-DD\" }. Only real, public videos from the crew channel. The page does not request anything from YouTube until a visitor presses play (privacy-enhanced youtube-nocookie embed). There is no poster image: a title plate is shown instead, because a YouTube thumbnail would be a request to YouTube before play.",
+  "videos": [
+    {
+      "platform": "youtube",
+      "id": "dnsnFsMrQJk",
+      "format": "short",
+      "title": "Nobody Warned Us One Disney Cruise Would Turn Into a Lifelong Addiction 😂🚢 #Shorts",
+      "published": "2026-12-12"
+    },
+    {
+      "platform": "youtube",
+      "id": "IVYhMiqgmdU",
+      "format": "film",
+      "title": "Disneyland Paris Christmas Parade 2025 at Night | Full Parade",
+      "published": "2026-01-28"
+    },
+    {
+      "platform": "youtube",
+      "id": "ydtZ8HC0ZSY",
+      "format": "short",
+      "title": "Dear Santa, I Only Want a Disney Trip 🎅 #Shorts",
+      "published": "2026-12-10"
+    },
+    {
+      "platform": "youtube",
+      "id": "nYO5YbUxkaE",
+      "format": "film",
+      "title": "Disneyland Paris Fireworks Night Show | Full Evening Spectacular",
+      "published": "2026-01-27"
+    },
+    {
+      "platform": "youtube",
+      "id": "_tXUYEeEuTI",
+      "format": "short",
+      "title": "Disneyland Paris Fireworks Night Show #Shorts",
+      "published": "2026-01-28"
+    }
+  ]
 }

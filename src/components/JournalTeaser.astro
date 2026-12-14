@@ -3,6 +3,7 @@
 // The most recent review lies open as a parchment page; beside it, the top of the food
 // ledger; underneath, the four chapters of the archive as an index. Everything is read from
 // src/lib/adventures.ts, so a new review or food note changes this section by itself.
+import ChannelNext from './ChannelNext.astro';
 import { categories, entriesByCategory, destinations, reviews, food, foodScorers, type Entry } from '../lib/adventures';
 import { href } from '../lib/paths';
 
@@ -131,8 +132,9 @@ const chapters = categories
           </ol>
           <p class="finds-note fell">Crew averages out of five{scorers.length > 0 && `. Named scores are from ${scorerNames}`}. Arguments about the order are ongoing.</p>
           <p class="finds-more">
-            <a href={href('food')} class="link">All {count(food.length, 'food note')} <span class="arrow" aria-hidden="true">→</span></a>
+            <a href={href('food')} class="link">See All Our Food Notes <span class="arrow" aria-hidden="true">→</span></a>
           </p>
+          <ChannelNext place="food" />
         </div>
       )}
     </div>
@@ -155,7 +157,7 @@ const chapters = categories
     )}
 
     <div class="journal-cta reveal">
-      <a href={href('adventures')} class="btn btn-brass">Open the Archive <span class="arrow" aria-hidden="true">→</span></a>
+      <a href={href('adventures')} class="btn btn-brass">See All Our Trips <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -300,7 +302,7 @@ const chapters = categories
     color: rgb(232 211 165 / 0.8);
   }
   .finds-more { margin-top: 1.25rem; }
-  .finds-more .link { min-height: 2.75rem; align-items: center; }
+  .finds-more .link { min-height: 2.75rem; align-items: center; max-width: 100%; text-wrap: pretty; }
 
   /* ---------- The archive, as an index ---------- */
   .chapters { margin-top: clamp(3.5rem, 8vw, 6rem); }

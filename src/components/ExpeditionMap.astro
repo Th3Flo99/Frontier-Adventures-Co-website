@@ -494,7 +494,7 @@ const jokes = [
                    points to it. A pointer shortcut like the brass tags; with a keyboard the journal
                    simply follows the index. -->
               <a href="#chart-journal" class="sheet-cue" data-chart-cue tabindex="-1" aria-hidden="true">
-                Read the entry
+                Read the journal entry
                 <svg viewBox="0 0 10 12" aria-hidden="true" focusable="false"><path d="M5 .8v9.6M1.4 6.9L5 10.5l3.6-3.6" /></svg>
               </a>
               <button type="button" class="rose-btn" data-rose-btn aria-label="Turn the compass rose" hidden></button>
@@ -1392,6 +1392,14 @@ const jokes = [
   }
   /* The label stays small; its touch target grows to 44px, upwards and to the left */
   .sheet-cue::after { content: ''; position: absolute; inset: -1rem 0 0 -0.75rem; }
+  /* The longer label stays inside the plate on a narrow phone */
+  @media (max-width: 420px) {
+    :global(.js) .has-selection .sheet-cue {
+      letter-spacing: 0.08em;
+      padding-left: 0.55rem;
+      padding-right: 0.5rem;
+    }
+  }
   .sheet-cue svg {
     width: 0.6rem;
     height: 0.72rem;
