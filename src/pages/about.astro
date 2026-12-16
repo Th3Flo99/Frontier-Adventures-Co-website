@@ -258,6 +258,25 @@ const crewCount = inWords(crew.length);
     ))}
   </div>
 
+  <!-- The app we built at sea: RoundFair -->
+  <section class="sea-app surface-paper grain section" aria-labelledby="sea-app-title">
+    <div class="shell">
+      <div class="sea-app-copy">
+        <h2 id="sea-app-title" class="display chapter-title reveal" style="--reveal-delay: 80ms">The app we built at sea</h2>
+        <p class="lede mt-7 reveal" style="--reveal-delay: 160ms">
+          On a Disney cruise, the drinks add up fast, and so did the arguments about who ordered what. After one too many debates over the bar tab, Florian decided to fix it the way he knows best: he built an app. That became RoundFair, a free iPhone app to keep track of who paid for which round, so the only thing left to discuss is where to go next.
+        </p>
+        <p class="mt-9 reveal" style="--reveal-delay: 240ms">
+          <a href="https://apps.apple.com/app/roundfair/id6763799194" target="_blank" rel="noopener" class="btn btn-ink">
+            Get RoundFair on the App Store
+            <span class="arrow" aria-hidden="true">↗</span>
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
 </Layout>
 
 <script>
@@ -582,4 +601,7 @@ const crewCount = inWords(crew.length);
   @media (prefers-reduced-motion: reduce) {
     .roll-link:hover { padding-left: 0; }
   }
+
+  /* The app we built at sea */
+  .sea-app-copy { max-width: 46rem; }
 </style>
