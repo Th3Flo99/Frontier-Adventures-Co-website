@@ -483,16 +483,28 @@ const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
 
   /* ---------- Title page ---------- */
   .archive-head {
-    padding-top: calc(var(--header-h) + clamp(3rem, 9vw, 7rem));
-    padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
+    padding-top: calc(var(--header-h) + clamp(1.75rem, 4vw, 2.75rem));
+    padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
     overflow: hidden;
   }
-  .head-title { margin-top: 1.5rem; }
-  .head-rule { margin-top: clamp(2rem, 4.5vw, 3.25rem); color: var(--gold); }
+  /* The contents stay, but the chart title has to reach the first screen. */
+  .head-title {
+    margin-top: 0.85rem;
+    font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.4rem);
+  }
+  .head-rule { margin-top: clamp(1.25rem, 2.5vw, 1.75rem); color: var(--gold); }
   .head-grid {
     display: grid;
-    gap: 3rem;
-    margin-top: clamp(2rem, 4.5vw, 3.25rem);
+    gap: 1.75rem;
+    margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+  .archive-head + :global(.expedition) {
+    padding-top: 0.85rem;
+  }
+  /* Three lines of the full chapter size pushed the chart past the first screen. */
+  .archive-head + :global(.expedition) :global(.chapter-title) {
+    margin-top: 0.45rem;
+    font-size: clamp(2.45rem, 1.1rem + 3vw, 3.75rem);
   }
   .head-intro { max-width: 34rem; }
   .head-tally {
@@ -516,7 +528,7 @@ const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
     align-items: baseline;
     column-gap: 0.5rem;
     min-height: 3.5rem;
-    padding: 0.9rem 0;
+    padding: 0.35rem 0;
     color: var(--parchment-light);
     transition: padding-left 0.5s var(--ease-out), color 0.3s;
   }
@@ -531,9 +543,34 @@ const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
     line-height: 1.4;
     color: rgb(232 211 165 / 0.8);
   }
-  .toc-foot { margin-top: 1.5rem; }
+  .toc-foot { margin-top: 0.85rem; }
   .toc-foot .link { min-height: 2.75rem; align-items: center; }
 
+  /* Phones: keep the contents, and leave room for the chart heading under them. */
+  @media (max-width: 719px) {
+    .archive-head {
+      padding-top: calc(var(--header-h) + 1rem);
+      padding-bottom: 0.75rem;
+    }
+    .head-title { margin-top: 0.5rem; font-size: clamp(2.15rem, 9vw, 2.7rem); }
+    .head-rule { margin-top: 0.85rem; }
+    .head-grid { gap: 1.1rem; margin-top: 0.85rem; }
+    .head-tally { margin-top: 0.75rem; }
+    .toc-list { margin-top: 0.45rem; }
+    .toc-link {
+      grid-template-columns: 2.1rem minmax(0, 1fr) auto;
+      column-gap: 0.55rem;
+      min-height: 2.75rem;
+    }
+    .toc-name { font-size: 1.2rem; }
+    .toc-count { grid-column: auto; text-align: right; font-size: 0.95rem; }
+    .toc-foot { margin-top: 0.35rem; }
+    .archive-head + :global(.expedition) { padding-top: 0.5rem; }
+    .archive-head + :global(.expedition) :global(.chapter-title) {
+      margin-top: 0.3rem;
+      font-size: clamp(2rem, 8.2vw, 2.45rem);
+    }
+  }
   @media (min-width: 560px) {
     .toc-link { grid-template-columns: 2.8rem auto 1fr auto; column-gap: 0.9rem; }
     /* Dotted leader, as in a printed table of contents */
@@ -549,7 +586,7 @@ const archiveDescription = chartParks.length > 0 && chartCruises.length > 0
   @media (min-width: 1024px) {
     .head-grid {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: clamp(3rem, 6vw, 6rem);
+      gap: clamp(2rem, 4vw, 3.5rem);
       align-items: start;
     }
   }

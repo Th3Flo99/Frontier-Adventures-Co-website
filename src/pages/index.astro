@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import LocalPhoto from '../components/LocalPhoto.astro';
-import Logo from '../components/Logo.astro';
 import ExpeditionMap from '../components/ExpeditionMap.astro';
 import CrewTeaser from '../components/CrewTeaser.astro';
 import JournalTeaser from '../components/JournalTeaser.astro';
@@ -36,7 +35,6 @@ import { href } from '../lib/paths';
     <div class="hero-keyline" aria-hidden="true"></div>
 
     <div class="hero-copy">
-      <div class="hero-logo hero-in" style="--d:0.1s"><Logo variant="hero" /></div>
       <p class="eyebrow hero-in" style="--d:0.25s">Belgium · Theme parks · Open sea</p>
       <h1 id="hero-title" class="display hero-title mt-5">
         <span class="hero-line"><span style="--d:0.35s">The World Is</span></span>
@@ -112,8 +110,7 @@ import { href } from '../lib/paths';
   .hero-title { font-size: clamp(2.5rem, 0.9rem + 7.6vw, 5.6rem); }
   .hero-lede { max-width: 34rem; margin-top: 1.25rem; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin-top: 1.6rem; }
-  /* The header already carries the logo on small screens; the large lockup is for the title card */
-  .hero-logo { display: none; }
+  /* The header already carries the name. The title card starts at the eyebrow. */
   .hero-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
   .hero-line > span {
     display: block;
@@ -192,7 +189,6 @@ import { href } from '../lib/paths';
     .hero-title { font-size: clamp(3.2rem, 5.6vw, 6.4rem); }
     .hero-lede { max-width: 29rem; margin-top: 1.75rem; }
     .hero-actions { margin-top: 2.25rem; }
-    .hero-logo { display: block; margin-bottom: 2rem; }
 
     .hero-keyline {
       display: block;
@@ -258,10 +254,8 @@ import { href } from '../lib/paths';
     }
   }
 
-  /* Short laptop screens: the title card has to fit in one screen, buttons and cue included.
-     The header already shows the wordmark, so the large lockup steps aside. */
+  /* Short laptop screens: the title card has to fit in one screen, buttons and cue included. */
   @media (min-width: 1024px) and (min-aspect-ratio: 5/4) and (max-height: 860px) {
-    .hero-logo { display: none; }
     .hero-copy { max-width: 50%; padding-bottom: 5.5rem; }
     .hero-title { font-size: clamp(2.6rem, min(5.4vw, 10vh), 6.4rem); }
     .hero-lede { max-width: 25rem; margin-top: 1.25rem; }
