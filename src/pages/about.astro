@@ -262,7 +262,18 @@ const crewCount = inWords(crew.length);
   <section class="sea-app surface-paper grain section" aria-labelledby="sea-app-title">
     <div class="shell">
       <div class="sea-app-copy">
-        <h2 id="sea-app-title" class="display chapter-title reveal" style="--reveal-delay: 80ms">The app we built at sea</h2>
+        <div class="sea-app-head reveal">
+          <img
+            src={href('brand/roundfair-icon.png')}
+            alt="RoundFair app icon"
+            width="512"
+            height="512"
+            loading="lazy"
+            decoding="async"
+            class="sea-app-icon"
+          />
+          <h2 id="sea-app-title" class="display chapter-title" style="--reveal-delay: 80ms">The app we built at sea</h2>
+        </div>
         <p class="lede mt-7 reveal" style="--reveal-delay: 160ms">
           On a Disney cruise, the drinks add up fast, and so did the arguments about who ordered what. After one too many debates over the bar tab, Florian decided to fix it the way he knows best: he built an app. That became RoundFair, a free iPhone app to keep track of who paid for which round, so the only thing left to discuss is where to go next.
         </p>
@@ -604,4 +615,20 @@ const crewCount = inWords(crew.length);
 
   /* The app we built at sea */
   .sea-app-copy { max-width: 46rem; }
+  .sea-app-head {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+  }
+  .sea-app-icon {
+    flex: none;
+    width: clamp(4.5rem, 3.5rem + 3vw, 6rem);
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 22.37%;
+    box-shadow: 0 0 0 1px rgb(44 25 15 / 0.12), 0 0.5rem 1.25rem rgb(44 25 15 / 0.18);
+  }
+  @media (max-width: 30rem) {
+    .sea-app-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
 </style>
