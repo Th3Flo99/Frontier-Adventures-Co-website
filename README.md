@@ -51,6 +51,7 @@ Put the official logo in `public/brand/` as `logo.svg`, `logo.png` or `logo.webp
 | Name, description, social links | `src/data/site.json` |
 | The crew | `src/data/group.json` |
 | Food and snack entries | `src/data/food.json` |
+| Unscored Disney food favourites | `src/data/food-favourites.json` |
 | Reviews | `src/data/reviews.json` |
 | Map destinations | `src/data/destinations.json` |
 | Videos | `src/data/videos.json` |
@@ -71,6 +72,15 @@ Put the official logo in `public/brand/` as `logo.svg`, `logo.png` or `logo.webp
 - `image`: the hero photo, a path inside `public/`. Remote URLs are kept in the data but not displayed; the site only shows your own photographs.
 - `photos` (optional): a list of `{ "src", "alt" }`. `src` is a path inside `public/`. The food page shows `image`, or the first photo if there is no `image`, as the hero, then the remaining photos as a gallery. Give each photo an alt that describes what is actually in the frame.
 - `destination`: the `id` of an entry in `destinations.json`, or `null`
+
+### Food favourites (`food-favourites.json`)
+
+A separate block on the food page, taken from one Instagram post. These picks are not scored and do not go in the ledger.
+
+- `title`, `eyebrow`, `intro`, `note`, `url`, `source`
+- `picks`: a list of `{ "id", "category", "name", "location", "detail"?, "photo": { "src", "alt" } }`
+- `photo.src` is a path inside `public/`. Give each photo an alt that describes what is actually in the frame.
+- Do not invent dish names, scores or crew-member attributions that the post does not give.
 
 ### Reviews (`reviews.json`)
 
