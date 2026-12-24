@@ -1,0 +1,73 @@
+{
+  "title": "Our absolute Disney food favourites",
+  "eyebrow": "From Instagram · 23 December 2026",
+  "intro": "From sweet treats and Mickey-shaped snacks to our favourite sips and some unforgettable dining experiences, food is a big part of our Disney adventures. We all have our personal favourites, and a few that did not quite live up to the hype.",
+  "note": "These picks come from one Instagram post. They are not scored, and they sit apart from the ledger.",
+  "url": "https://www.instagram.com/p/DhTIslAkZHu/",
+  "source": "Instagram, 23 December 2026",
+  "picks": [
+    {
+      "id": "best-breakfast",
+      "category": "Best breakfast",
+      "name": "Disney's All-Star Music Resort",
+      "location": "Walt Disney World",
+      "detail": "A bowl with tater tots, scrambled eggs, avocado, tomato, spring onion and cheese.",
+      "photo": {
+        "src": "photos/food-favourites/breakfast.jpg",
+        "alt": "A bowl of tater tots, scrambled eggs, avocado, tomato, spring onion and cheese, with orange juice behind it"
+      }
+    },
+    {
+      "id": "best-disney-snack",
+      "category": "Best Disney Snack",
+      "name": "Boardwalk Candy Palace",
+      "location": "Disneyland Paris",
+      "detail": "A Mickey-shaped snack, held up in the park.",
+      "photo": {
+        "src": "photos/food-favourites/snack.jpg",
+        "alt": "A Mickey-shaped snack held up in front of the castle at Disneyland Paris"
+      }
+    },
+    {
+      "id": "best-sweet-treat",
+      "category": "Best sweet treat",
+      "name": "Victoria's Home-Style Restaurant",
+      "location": "Disneyland Paris",
+      "detail": "A Mickey waffle with caramel sauce, whipped cream and white chocolate.",
+      "photo": {
+        "src": "photos/food-favourites/sweet-treat.jpg",
+        "alt": "A Mickey waffle with caramel sauce, whipped cream and white chocolate pieces"
+      }
+    },
+    {
+      "id": "best-coffee",
+      "category": "Best coffee",
+      "name": "Salted caramel coconut latte",
+      "location": "Cove Café, Disney Cruise Line",
+      "photo": {
+        "src": "photos/food-favourites/coffee.jpg",
+        "alt": "A paper cup of coffee with latte art, held up on the deck of a Disney cruise ship"
+      }
+    },
+    {
+      "id": "best-disney-cruise-food",
+      "category": "Best Disney Cruise food",
+      "name": "Palo Steakhouse Restaurant",
+      "location": "Disney Cruise Line",
+      "photo": {
+        "src": "photos/food-favourites/cruise.jpg",
+        "alt": "A plated dish with a pale sauce at Palo Steakhouse on Disney Cruise Line"
+      }
+    },
+    {
+      "id": "most-overrated",
+      "category": "Most overrated Disney food",
+      "name": "Remy",
+      "location": "Disney Fantasy",
+      "photo": {
+        "src": "photos/food-favourites/overrated.jpg",
+        "alt": "A fine-dining table at Remy with small plated courses, wine glasses and silverware"
+      }
+    }
+  ]
+}

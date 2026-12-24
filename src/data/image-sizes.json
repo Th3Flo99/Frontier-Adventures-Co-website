@@ -1428,5 +1428,137 @@
         "width": 1500
       }
     ]
+  },
+  "photos/food-favourites/breakfast.jpg": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "optimized/photos/food-favourites/breakfast-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/food-favourites/breakfast-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/food-favourites/breakfast-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/food-favourites/breakfast-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/food-favourites/coffee.jpg": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "optimized/photos/food-favourites/coffee-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/food-favourites/coffee-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/food-favourites/coffee-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/food-favourites/coffee-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/food-favourites/cruise.jpg": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "optimized/photos/food-favourites/cruise-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/food-favourites/cruise-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/food-favourites/cruise-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/food-favourites/cruise-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/food-favourites/overrated.jpg": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "optimized/photos/food-favourites/overrated-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/food-favourites/overrated-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/food-favourites/overrated-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/food-favourites/overrated-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/food-favourites/snack.jpg": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "optimized/photos/food-favourites/snack-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/food-favourites/snack-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/food-favourites/snack-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/food-favourites/snack-1500.webp",
+        "width": 1500
+      }
+    ]
+  },
+  "photos/food-favourites/sweet-treat.jpg": {
+    "width": 1500,
+    "height": 2000,
+    "variants": [
+      {
+        "src": "optimized/photos/food-favourites/sweet-treat-480.webp",
+        "width": 480
+      },
+      {
+        "src": "optimized/photos/food-favourites/sweet-treat-800.webp",
+        "width": 800
+      },
+      {
+        "src": "optimized/photos/food-favourites/sweet-treat-1100.webp",
+        "width": 1100
+      },
+      {
+        "src": "optimized/photos/food-favourites/sweet-treat-1500.webp",
+        "width": 1500
+      }
+    ]
   }
 }

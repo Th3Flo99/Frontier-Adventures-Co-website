@@ -6,6 +6,7 @@ import PhotoCarousel from '../components/PhotoCarousel.astro';
 import { foodItems as food, foodScorers, type FoodItem } from '../lib/adventures';
 import { href } from '../lib/paths';
 import imageSizes from '../data/image-sizes.json';
+import favourites from '../data/food-favourites.json';
 
 const typeLabel: Record<string, string> = { snack: 'Snack', restaurant: 'Restaurant' };
 const sizes = imageSizes as Record<string, { width: number; height: number }>;
@@ -71,13 +72,14 @@ const ledgerList = new Intl.ListFormat('en-GB', { style: 'long', type: 'conjunct
   items.map((item) => (item.location ? `${item.name} ${/cruise/i.test(item.location) ? 'on' : 'at'} ${item.location}` : item.name)),
 );
 const foodDescription = empty
-  ? 'The Frontier Adventurers food ledger: every snack and restaurant we try on our trips, scored from 1 to 5 by whoever tasted it. No entries yet.'
-  : `Our food ledger: ${ledgerList}, ${scoredBy}.`;
+  ? `The Frontier Adventurers food ledger: every snack and restaurant we try on our trips, scored from 1 to 5 by whoever tasted it. No entries yet. Also ${favourites.title}, from Instagram.`
+  : `Our food ledger: ${ledgerList}, ${scoredBy}. Also ${favourites.title}, from Instagram on 23 December 2026.`;
 // Title names these two restaurants. With any other set of entries it stays general, so it does not keep naming plates that are no longer the whole ledger.
 const namesTheseTwo = items.length === 2 && items.some((item) => item.id === 'palo-brunch') && items.some((item) => item.id === 'regal-view');
 const foodTitle = namesTheseTwo
-  ? 'Food & Snacks: Palo Brunch and The Regal View · Frontier Adventurers'
+  ? 'Food & Snacks: Palo Brunch, The Regal View and our Disney favourites · Frontier Adventurers'
   : 'Food & Snacks · Frontier Adventurers';
+const favouriteNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
 // Tally marks, drawn slightly unevenly like a pencil in a ledger: four strokes and a strike for five.
 const strokes = ['M7.2 3.6 6.5 20.6', 'M14.9 3 15.5 21', 'M22.7 3.9 23.4 20.4', 'M31.2 3.2 30.6 21.1'];
@@ -99,6 +101,9 @@ const strike = 'M2.4 18.6 36.6 5.6';
           {empty
             ? 'The ledger for everything our crew eats on our trips, from park snacks to dinners at sea, each scored from 1 to 5 by whoever tasted it. No plates have gone in yet.'
             : `Everything our crew has eaten on our trips, entered in the ledger and ${scoredBy}.`}
+        </p>
+        <p class="lede fare-lede reveal" style="--reveal-delay: 200ms">
+          Further down, <a href="#favourites" class="link">{favourites.title}</a>, kept apart from the scores.
         </p>
       </div>
 
@@ -236,6 +241,62 @@ const strike = 'M2.4 18.6 36.6 5.6';
         <div class="ornament" aria-hidden="true"><span></span></div>
         <p class="fell ledger-close-note reveal">That is the whole ledger, for now.</p>
         <p class="ledger-close-links reveal">
+          <a href="#favourites" class="link">Our Disney food favourites <span class="arrow" aria-hidden="true">→</span></a>
+          <a href={href('reviews')} class="link">Read the reviews <span class="arrow" aria-hidden="true">→</span></a>
+          <a href={href('adventures')} class="link">See the adventures <span class="arrow" aria-hidden="true">→</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+  )}
+
+  <section id="favourites" class="favourites surface-deep grain" aria-labelledby="favourites-title">
+    <div class="shell">
+      <div class="favourites-head">
+        <p class="eyebrow reveal">{favourites.eyebrow}</p>
+        <h2 id="favourites-title" class="display chapter-title mt-5 text-parchment-light reveal" style="--reveal-delay: 80ms">
+          {favourites.title}
+        </h2>
+        <p class="lede favourites-lede reveal" style="--reveal-delay: 140ms">{favourites.intro}</p>
+        <p class="fell favourites-note reveal" style="--reveal-delay: 180ms">{favourites.note}</p>
+        <p class="favourites-source reveal" style="--reveal-delay: 220ms">
+          <a href={favourites.url} class="link" target="_blank" rel="noopener">
+            {favourites.source}<span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+      </div>
+
+      <ol class="favourites-list">
+        {favourites.picks.map((pick, i) => (
+          <li
+            id={pick.id}
+            class:list={['favourite', 'reveal', i % 2 === 1 && 'is-flip', pick.id === 'most-overrated' && 'is-overrated']}
+          >
+            <div class="favourite-photo frame">
+              <LocalPhoto
+                src={pick.photo.src}
+                alt={pick.photo.alt}
+                sizes="(min-width: 720px) 352px, 100vw"
+                class="photo-grade"
+              />
+            </div>
+            <div class="favourite-copy">
+              <p class="favourite-meta">
+                <span class="fell favourite-no" aria-hidden="true">{favouriteNumerals[i]}.</span>
+                <span>{pick.category}</span>
+              </p>
+              <h3 class="display favourite-name">{pick.name}</h3>
+              <p class="fell favourite-place">{pick.location}</p>
+              {pick.detail && <p class="favourite-detail">{pick.detail}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="favourites-close">
+        <div class="ornament" aria-hidden="true"><span></span></div>
+        <p class="fell favourites-close-note reveal">That is the set from this post.</p>
+        <p class="ledger-close-links reveal">
           <a href={href('reviews')} class="link">Read the reviews <span class="arrow" aria-hidden="true">→</span></a>
           <a href={href('adventures')} class="link">See the adventures <span class="arrow" aria-hidden="true">→</span></a>
         </p>
@@ -243,7 +304,6 @@ const strike = 'M2.4 18.6 36.6 5.6';
       </div>
     </div>
   </section>
-  )}
 </Layout>
 
 <style>
@@ -667,6 +727,94 @@ const strike = 'M2.4 18.6 36.6 5.6';
   .ledger-close-links .link { min-height: 2.75rem; align-items: flex-end; }
   /* In the header (empty ledger) the links sit left, under the note */
   .legend .ledger-close-links { justify-content: flex-start; gap: 0.5rem 2rem; margin-top: 1rem; }
+
+  /* ---------- Favourites: a separate, unscored block from one Instagram post ---------- */
+  .favourites {
+    padding-top: clamp(3.5rem, 8vw, 6.5rem);
+    padding-bottom: clamp(4.5rem, 10vw, 8rem);
+  }
+  .favourites-head { max-width: 38rem; }
+  .favourites-lede { margin-top: clamp(1.25rem, 3vw, 1.75rem); }
+  .favourites-note {
+    margin-top: 1rem;
+    font-size: 1.15rem;
+    line-height: 1.45;
+    color: rgb(232 211 165 / 0.86);
+  }
+  .favourites-source { margin-top: 1.25rem; }
+  .favourites-list {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    border-top: 1px solid rgb(196 154 80 / 0.32);
+  }
+  .favourite {
+    display: grid;
+    gap: 1.35rem;
+    padding-block: clamp(2rem, 5vw, 3.25rem);
+    border-bottom: 1px solid rgb(232 211 165 / 0.16);
+    scroll-margin-top: 1.5rem;
+  }
+  .favourite-photo { max-width: 22rem; }
+  .favourite-photo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .favourite-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .favourite-no {
+    font-size: 1.15rem;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: rgb(232 211 165 / 0.75);
+  }
+  .favourite-name {
+    margin-top: 0.8rem;
+    font-size: clamp(1.7rem, 1.25rem + 2vw, 2.6rem);
+    line-height: 1.12;
+    color: var(--parchment-light);
+    overflow-wrap: break-word;
+  }
+  .favourite-place {
+    margin-top: 0.65rem;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    color: rgb(232 211 165 / 0.8);
+  }
+  .favourite-detail {
+    margin-top: 1rem;
+    max-width: 32rem;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.15rem);
+    color: rgb(232 211 165 / 0.9);
+    text-wrap: pretty;
+  }
+  .is-overrated .favourite-meta { color: rgb(232 211 165 / 0.78); }
+  .favourites-close { margin-top: clamp(3rem, 7vw, 5rem); text-align: center; }
+  .favourites-close-note {
+    margin-top: 2rem;
+    font-size: 1.3rem;
+    color: rgb(232 211 165 / 0.86);
+  }
+
+  @media (min-width: 720px) {
+    .favourite {
+      grid-template-columns: 22rem minmax(0, 1fr);
+      column-gap: clamp(1.75rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+    .favourite.is-flip { grid-template-columns: minmax(0, 1fr) 22rem; }
+    .favourite.is-flip .favourite-photo { order: 2; justify-self: end; }
+    .favourite.is-flip .favourite-copy { order: 1; }
+    .favourite-copy { max-width: 32rem; }
+  }
 </style>
 
 <script>
